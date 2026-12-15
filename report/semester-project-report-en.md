@@ -5,7 +5,9 @@
 **Semester Project Report**\
 **15 December 2026**\
 **Student** Yi Huang\
-**Supervisor** Prof. Thibault Estier
+**Supervisor** Prof. Thibault Estier\
+**Live demo** [https://eu-mobile-robot-rag.streamlit.app/](https://eu-mobile-robot-rag.streamlit.app/)\
+**Source code** [https://github.com/karaktao/eu-mobile-robot-rag](https://github.com/karaktao/eu-mobile-robot-rag)
 
 ## Abstract
 
@@ -274,6 +276,8 @@ For warehouse automated guided vehicles (AGVs) and autonomous mobile robots (AMR
 ## Appendix A. Reproduction
 
 Run the following commands at the project root after installing the locked dependencies and downloading Qwen3 4B to Ollama. Use a new output filename for each evaluation run.
+The [online demonstration](https://eu-mobile-robot-rag.streamlit.app/) searches the 75 Extended provisions. Its [hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/e053c2beb58212756d8c2a366906a2550afc8b36) offers optional OpenCode Go passage selection. The experiments reported here used the local configurations described in Chapter 4.
+
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q

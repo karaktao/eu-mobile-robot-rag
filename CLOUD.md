@@ -8,7 +8,7 @@ The public demo uses Extended (75 provisions). It runs source lookup and targete
 
 Use Streamlit's app secrets editor to set the top-level OPENCODE_API_KEY string. Never add keys to source files or commit secrets.toml. Leave it unset for lookup-only hosting. Use a dedicated key and restrict access before enabling external inference. Check provider billing limits and disable balance overages. The per-process limit (three calls per minute and 30 per rolling day) resets on restart and cannot enforce an account-wide budget.
 
-The opt-in control sends the question and public passage candidates to OpenCode Go's System One endpoint. Only recognised selections can display excerpts. The provider integration requires a valid key for live verification. A malformed response, a timeout or an expired key falls back to local search.
+The opt-in control sends the question and public passage candidates to OpenCode Go's System One endpoint. Only recognised selections can display excerpts. The live service uses Jev 1.14 when a valid key is configured. A malformed response, a timeout or an expired key falls back to local search.
 
 For a local check, run the following from the repository root in an environment installed from requirements.txt.
 

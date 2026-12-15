@@ -4,7 +4,11 @@ A local retrieval-augmented generation (RAG) prototype for English questions abo
 
 The prototype supports regulatory research and demonstration. Its corpus and applicability checks cover selected scenarios. Review the cited provision and the product facts before using a result to make a compliance decision.
 
-## Semester project submission candidate
+## Semester project
+
+[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) · [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/e053c2beb58212756d8c2a366906a2550afc8b36)
+
+Choose a sample question to inspect the cited source text. The demonstration searches the 75 Extended provisions. OpenCode Go passage selection is optional when available. The experiments in the report used the local application described below.
 
 Read the [PDF report](report/semester-project-report.pdf), [editable report](report/semester-project-report.docx) or [English Markdown](report/semester-project-report-en.md). The implementation evaluated on 15 December 2026 is [2976d92](https://github.com/karaktao/rag/tree/2976d924c11c57667c288693b3ec9c7cb1e883a8).
 

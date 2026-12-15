@@ -1,6 +1,7 @@
 """Bounded optional passage selection for the public English demo."""
 from collections import deque
 import os
+import re
 from threading import Lock
 from time import monotonic
 
@@ -27,12 +28,12 @@ def reserve_call():
 class Selector:
     def __init__(self, enabled=False):
         self.enabled = enabled
-        self.used = False
+        self.used = 0
 
     def generate(self, messages, evidence_ids):
         key = os.getenv("OPENCODE_API_KEY")
         state = messages[-1]["content"]
-        if not self.enabled or not key or self.used or len(state) > 16000 or not 1 <= len(evidence_ids) <= 24:
+        if not self.enabled or not key or self.used >= 2 or len(state) > 16000 or not 1 <= len(evidence_ids) <= 24:
             raise GenerationError("Selection unavailable.")
         questions = {
             f"p{i}": {"type": "noul", "instructions": (
@@ -41,23 +42,30 @@ class Selector:
             )} for i, pid in enumerate(evidence_ids)
         }
         reserve_call()
-        self.used = True
+        self.used += 1
         data = response_json(URL, {"model": "jev-1.14", "state": state, "questions": questions},
                              {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0"},
                              timeout=20)
         answers = data.get("answers") if isinstance(data, dict) else None
         if not isinstance(answers, dict) or set(answers) != set(questions):
             raise GenerationError("Unexpected decision response.")
-        selected = []
+        scores = []
         for i, pid in enumerate(evidence_ids):
             item = answers[f"p{i}"]
-            value = item.get("value") if isinstance(item, dict) else item
-            if type(value) is not bool:
-                raise GenerationError("Invalid decision.")
-            if value:
-                selected.append(pid)
-        if len(selected) > 5:
-            raise GenerationError("Too many passages.")
+            if isinstance(item, dict) and "noul" in item:
+                score = item["noul"]
+                if type(score) not in (float, int) or not 0 <= score <= 1:
+                    raise GenerationError("Invalid decision.")
+            else:
+                value = item.get("value") if isinstance(item, dict) else item
+                if type(value) is not bool:
+                    raise GenerationError("Invalid decision.")
+                score = float(value)
+            if score > 0.5:
+                scores.append((score, i))
+        # Preserve source order after applying the existing five-passage cap.
+        indices = sorted(i for _, i in sorted(scores, key=lambda x: -x[0])[:5])
+        selected = [evidence_ids[i] for i in indices]
         return PassageSelection(passage_ids=selected).model_dump_json()
 
 
@@ -66,7 +74,19 @@ def search(question, enabled=False):
     service = AnswerService(Settings("extended", "api", "jev-1.14", 5), provider=selector)
     try:
         answer = service.answer(question)
-    except GenerationError:
+    except GenerationError as exc:
         hits = select_evidence(service.retrieve(question))
-        return None, hits, "Source lookup" if not enabled else "Selection unavailable · source lookup"
+        if not enabled:
+            return None, hits, "Source lookup"
+        # Never display the remote response, credentials or request content.
+        code = re.fullmatch(r"Model service returned HTTP ([0-9]{3})[.]", str(exc))
+        reason = {
+            "Demo limit reached.": "demo limit",
+            "Unexpected decision response.": "response schema",
+            "Invalid decision.": "decision format",
+            "Selection unavailable.": "request limit",
+        }.get(str(exc), "provider or validation error")
+        if code:
+            reason = "HTTP " + code.group(1)
+        return None, hits, f"Selection unavailable ({reason}) · source lookup"
     return answer.draft, [e.hit for e in answer.evidence], "OpenCode Go" if selector.used else "Rules"

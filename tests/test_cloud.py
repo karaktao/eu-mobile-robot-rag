@@ -34,9 +34,26 @@ def test_optional_selection(monkeypatch):
     with patch.object(cloud, "response_json", return_value={"answers": {"p0": "wrong"}}):
         with pytest.raises(GenerationError):
             cloud.Selector(True).generate([{"content": "test"}], ["A"])
-    with patch.object(cloud, "response_json", side_effect=GenerationError("401")):
+    with patch.object(cloud, "response_json", side_effect=GenerationError("Model service returned HTTP 401.")):
         q = json.loads((ROOT / "eval/questions.jsonl").read_text(encoding="utf-8-sig").splitlines()[1])["question"]
         draft, hits, mode = cloud.search(q, True)
-        assert draft is None and hits and "unavailable" in mode
+        assert draft is None and hits and "HTTP 401" in mode
     with pytest.raises(GenerationError):
         cloud.reserve_call()
+
+
+def test_jev_probabilities_and_compound_query(monkeypatch):
+    monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
+    monkeypatch.setattr(cloud, "_calls", cloud.deque())
+
+    def fake(url, payload, headers, **kwargs):
+        return {"answers": {key: {"noul": 0.99 if key == "p0" else 0.02}
+                            for key in payload["questions"]}}
+
+    with patch.object(cloud, "response_json", side_effect=fake) as api:
+        q = json.loads((ROOT / "eval/questions.jsonl").read_text(encoding="utf-8-sig").splitlines()[7])["question"]
+        draft, hits, mode = cloud.search(q, True)
+        assert mode == "OpenCode Go" and draft and hits and api.call_count == 2
+    with patch.object(cloud, "response_json", return_value={"answers": {"p0": {"noul": 1.1}}}):
+        with pytest.raises(GenerationError):
+            cloud.Selector(True).generate([{"content": "test"}], ["A"])

@@ -1,0 +1,10 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.egg-info/
+runs/
+.streamlit/secrets.toml
+/Semester Project Proposal-Yi Huang.pdf
+/标准资料包.zip
+/corpus/.local/

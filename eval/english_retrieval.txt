@@ -1,0 +1,24 @@
+2006/42/EC|Annex I 1.2.3|Does starting machinery need a deliberate action on a control?
+2006/42/EC|Annex I 1.2.5|Which selected operating mode takes priority over other controls?
+2006/42/EC|Annex I 1.2.6|After a power cut, what happens when electricity comes back on?
+2006/42/EC|Annex I 1.3.1|How should machinery avoid tipping over during transport or assembly?
+2006/42/EC|Annex I 1.3.8.1|Which types of guards protect moving transmission components?
+2006/42/EC|Annex I 1.3.9|How should a stopped machine part be prevented from drifting away?
+2006/42/EC|Annex I 1.4.1|Can a guard be easy to bypass or disable?
+2006/42/EC|Annex I 1.6.1|Where should servicing and adjustment points be relative to danger zones?
+2006/42/EC|Annex I 1.6.3|What prevents someone from reconnecting isolated machinery while it is being serviced?
+2006/42/EC|Annex I 1.7.1.2|How must an unattended machine alert people if it malfunctions?
+2006/42/EC|Annex I 1.7.3|Where are the manufacturer's name and address permanently marked on machinery?
+2006/42/EC|Annex I 1.7.4.1|Which languages are acceptable for the original instructions?
+ISO 3691-4:2023|p21|ISO 3691-4 stopping a truck if the power supply fails
+ISO 3691-4:2023|p21|Under ISO 3691-4 what happens if the truck exceeds its rated speed?
+ISO 3691-4:2023|p23|ISO 3691-4 emergency stop devices on a vehicle
+ISO 3691-4:2023|p25|Where does ISO 3691-4 discuss escape routes in an operating hazard zone?
+ISO 3691-4:2023|p26|ISO 3691-4 choosing detection fields according to speed and direction
+ISO 3691-4:2023|p27|ISO 3691-4 automatic operation with a rider on board
+ISO 3691-4:2023|p28|ISO 3691-4 a pedestrian controlling a vehicle using a tiller
+ISO 3691-4:2023|p29|ISO 3691-4 maximum maintenance traction speed and lifting height
+ISO 3691-4:2023|p37|ISO 3691-4 horizontal cylindrical test piece on the ground
+ISO 3691-4:2023|p38|ISO 3691-4 bumper compression static force and peak forces
+2014/30/EU|Annex I 2|What does 2014/30/EU require about engineering practice for installed components?
+2014/35/EU|Annex II|Which domestic plugs and sockets are excluded by 2014/35/EU?

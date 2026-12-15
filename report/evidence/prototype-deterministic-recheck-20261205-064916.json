@@ -1,0 +1,3074 @@
+{
+  "started_at": "2026-12-05T06:49:16.565130+01:00",
+  "profile": "extended",
+  "top_k": 5,
+  "model_calls": 0,
+  "file_sha256": {
+    "rag_app/retrieval.py": "65f6ddd4ad480284da2c6fe88ae7e25ff014be459dab53485fad5c3d170cc4f6",
+    "rag_app/service.py": "8ecf457e532722f69051bd6deb6d2045b31fa7258b76408180dc15440683eb06",
+    "rag_app/corpus.py": "5829b07c3d08ecaa8704c7fe830d044622595e66ef63ac74e2eaede93ab1d73c",
+    "rag_app/references.py": "a99156f7b623611c77ec66e63cc8856b75efee699e5a5057338f900501789e43",
+    "eval/questions.jsonl": "bc7ad1e2ea71652b8a9592adb8e39957e47b9259a94c94cf9e84b10fd8ac5f7d",
+    "eval/corpus-qa-30.jsonl": "ab0c7fb94c8ccf77c2044f3043993d3a4d774bceebbaacf2ab0add2424e7b4a9"
+  },
+  "literal": [
+    {
+      "key": "02006L0042-20260530|Article 1",
+      "question": "2006/42/EC Article 1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-7df3ce2c-ed34-4717-9cfa-df1ea276b3af",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Article 2",
+      "question": "2006/42/EC Article 2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-321e37f9-e5b4-41bf-a43b-ead0c14db75d",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Article 3",
+      "question": "2006/42/EC Article 3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-92c6cfb6-5879-4d4e-8269-4162ba9b5d66",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Article 5",
+      "question": "2006/42/EC Article 5",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-aae34fe0-6d9d-4e31-9ad6-a8486be28c59",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 5",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Article 7",
+      "question": "2006/42/EC Article 7",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-e7e32fc6-aaac-4319-80f9-efda0d0b465b",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 7",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Article 12",
+      "question": "2006/42/EC Article 12",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-abbaa5c4-1226-4947-b254-9e33e0cc0a6c",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 12",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Article 13",
+      "question": "2006/42/EC Article 13",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-b5a7cb7f-cbbd-4dac-a171-e1f39ff73009",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 13",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Article 16",
+      "question": "2006/42/EC Article 16",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-a5f028e2-c5ab-4ec6-8958-abf58de1ce3d",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Article 16",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I General Principles",
+      "question": "2006/42/EC Annex I General Principles",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-94d28b15-147e-4955-bc80-aa73c8cf82f0",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I General Principles",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.1.1",
+      "question": "2006/42/EC Annex I 1.1.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-6562ccd1-34d9-475b-b5a7-c52dc6eb6a6f",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.1.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.1.2",
+      "question": "2006/42/EC Annex I 1.1.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-52e2b10f-46eb-4175-a263-3fea2df93c32",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.1.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.1",
+      "question": "2006/42/EC Annex I 1.2.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-fd846f0c-7acb-482b-a8b1-26a591bfbba3",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.2",
+      "question": "2006/42/EC Annex I 1.2.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-7feea4ff-a930-4a61-89f0-7bf4958f14fd",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.3",
+      "question": "2006/42/EC Annex I 1.2.3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-9c8190c2-dd1c-4ad1-aff8-b61661b48c60",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.4.1",
+      "question": "2006/42/EC Annex I 1.2.4.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-057babcb-f1e4-43c7-8b05-9fbe68dc9bf3",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.4.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.4.2",
+      "question": "2006/42/EC Annex I 1.2.4.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-b62e5ff7-9e31-4052-a44f-36577089762f",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.4.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.4.3",
+      "question": "2006/42/EC Annex I 1.2.4.3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-da397122-a122-49ac-a53f-2271381f3785",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.4.3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.4.4",
+      "question": "2006/42/EC Annex I 1.2.4.4",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-d7bc3878-53ad-4dbb-9f2f-22e0ca30d56e",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.4.4",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.5",
+      "question": "2006/42/EC Annex I 1.2.5",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-8f6b4f5a-b354-4931-ba53-0e234915df6a",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.5",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.2.6",
+      "question": "2006/42/EC Annex I 1.2.6",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-cee0f325-8fc3-4a81-acda-d386b0affa29",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.2.6",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.3.1",
+      "question": "2006/42/EC Annex I 1.3.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-418614b5-84ca-4986-9590-9a2bfab230c7",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.3.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.3.7",
+      "question": "2006/42/EC Annex I 1.3.7",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-a6267ec2-f480-4a21-968b-94d23081a133",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.3.7",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.3.8",
+      "question": "2006/42/EC Annex I 1.3.8",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-b9181fd7-70cd-4930-a8c0-451429350209",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.3.8",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.3.8.1",
+      "question": "2006/42/EC Annex I 1.3.8.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-a2aa5b80-8a27-4360-a863-666a66726c25",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.3.8.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.3.8.2",
+      "question": "2006/42/EC Annex I 1.3.8.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-6b2813f9-71b8-4b00-ad49-43cc4ac0d22f",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.3.8.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.3.9",
+      "question": "2006/42/EC Annex I 1.3.9",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-2a675799-9f87-4861-88aa-88356a57a240",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.3.9",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.4.1",
+      "question": "2006/42/EC Annex I 1.4.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-25855ced-62b9-4cf8-a851-35ad01a782e0",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.4.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.4.3",
+      "question": "2006/42/EC Annex I 1.4.3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-fc88c73c-a74b-4f7c-af20-e74e03e92b22",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.4.3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.5.1",
+      "question": "2006/42/EC Annex I 1.5.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-d5765ba5-b8c1-4d70-bab5-603c39a0835b",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.5.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.6.1",
+      "question": "2006/42/EC Annex I 1.6.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-e010456a-8932-4d54-81b0-041d4f9093d3",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.6.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.6.3",
+      "question": "2006/42/EC Annex I 1.6.3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-86b64b7f-0daa-49ff-b14e-9ae5c419447a",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.6.3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.7.1",
+      "question": "2006/42/EC Annex I 1.7.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-5e80cf1f-6256-40de-94c0-d7698f976e8c",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.7.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.7.1.2",
+      "question": "2006/42/EC Annex I 1.7.1.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-acb2a131-b6db-4121-b117-92ae7d34077f",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.7.1.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.7.2",
+      "question": "2006/42/EC Annex I 1.7.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-4333afd1-b790-44c4-bc4d-6edeb3d88b49",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.7.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.7.3",
+      "question": "2006/42/EC Annex I 1.7.3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-25b55381-d016-4d0c-8756-96e34edf9e17",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.7.3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.7.4",
+      "question": "2006/42/EC Annex I 1.7.4",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-55fc2b76-ce2b-4ae5-bc8c-3ddcf6e35c39",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.7.4",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.7.4.1",
+      "question": "2006/42/EC Annex I 1.7.4.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-8a7b4730-0d07-4a02-8b64-9161b08bb7bb",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.7.4.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 1.7.4.2",
+      "question": "2006/42/EC Annex I 1.7.4.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-d00ec106-0b02-41ce-af92-7d315ccfbd3d",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 1.7.4.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3",
+      "question": "2006/42/EC Annex I 3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-f02b5d88-3715-4dcf-a0a6-4c76e03bdbbf",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.1.1",
+      "question": "2006/42/EC Annex I 3.1.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-c2bbfa79-9061-4acd-a7ca-1ed1ea4a94d5",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.1.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.3",
+      "question": "2006/42/EC Annex I 3.3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-c9166abb-59bc-4cbe-a084-c8ae253f064b",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.3.1",
+      "question": "2006/42/EC Annex I 3.3.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-2daf2c6f-8995-4221-a1f8-ab6810566c87",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.3.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.3.2",
+      "question": "2006/42/EC Annex I 3.3.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-1c828a13-2562-4c32-8b59-145940adab77",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.3.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.3.3",
+      "question": "2006/42/EC Annex I 3.3.3",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-e6b40fc5-33b0-4485-85c4-8c7fe476049a",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.3.3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.4.1",
+      "question": "2006/42/EC Annex I 3.4.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-fb3d7ce3-375a-4096-8fc7-1542f08b6eeb",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.4.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.4.6",
+      "question": "2006/42/EC Annex I 3.4.6",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-431563a0-9616-4692-b655-2ec31f218ced",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.4.6",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.4.7",
+      "question": "2006/42/EC Annex I 3.4.7",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-8ca016fb-4251-4711-8eef-6c702b7afe12",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.4.7",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.5.1",
+      "question": "2006/42/EC Annex I 3.5.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-2004f976-d8b8-4053-8274-67957ca0b7dd",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.5.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.6.1",
+      "question": "2006/42/EC Annex I 3.6.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-1721778e-1612-42d3-b703-2d6e5fe7acce",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.6.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.6.2",
+      "question": "2006/42/EC Annex I 3.6.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-d5ecb904-42aa-4695-a7f1-cd1471cced1e",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.6.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.6.3.1",
+      "question": "2006/42/EC Annex I 3.6.3.1",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-a4c46e12-9ab3-4e1e-9f12-3cb8afc06039",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.6.3.1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex I 3.6.3.2",
+      "question": "2006/42/EC Annex I 3.6.3.2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-36a6476f-2260-468a-8873-96fb05e0bcbd",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex I 3.6.3.2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex II 1.A",
+      "question": "2006/42/EC Annex II 1.A",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-50dd7bf4-380d-4f7e-8dd5-e18292230af1",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex II 1.A",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex II 1.B",
+      "question": "2006/42/EC Annex II 1.B",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-d3326880-1e9d-4567-bd85-9fca21ab7ad1",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex II 1.B",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex II 2",
+      "question": "2006/42/EC Annex II 2",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-1e0a084b-7d43-48d8-b378-e43b6b6d78d4",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex II 2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex III",
+      "question": "2006/42/EC Annex III",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-8da1f024-062b-4d79-957b-e306784ab8c8",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex III",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex IV",
+      "question": "2006/42/EC Annex IV",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-493a4a42-2dff-4327-8745-f89bfb1781da",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex IV",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex VI",
+      "question": "2006/42/EC Annex VI",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-b06098f5-e80a-42e8-bdd2-4c8c02b394b8",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex VI",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex VII A",
+      "question": "2006/42/EC Annex VII A",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-bf7556e9-c0a5-44ac-8925-d1c8408b561d",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex VII A",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex VII B",
+      "question": "2006/42/EC Annex VII B",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-851918cc-8704-4ace-ab42-ec56638061ec",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex VII B",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02006L0042-20260530|Annex VIII",
+      "question": "2006/42/EC Annex VIII",
+      "source_snapshot": "sources/02006L0042-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/7f7273f4-2d65-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-986e7fcf-e1b1-41b9-915c-b77e5c7337f3",
+      "anchor_exists": true,
+      "first": {
+        "key": "02006L0042-20260530|Annex VIII",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0030-20260530|Article 2",
+      "question": "2014/30/EU Article 2",
+      "source_snapshot": "sources/02014L0030-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/671d8a5c-5389-11f1-b3e2-01aa75ed71a1.0006.02/DOC_1#id-36416f90-c46c-48b7-9149-bfee4dae2efb",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0030-20260530|Article 2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0030-20260530|Article 6",
+      "question": "2014/30/EU Article 6",
+      "source_snapshot": "sources/02014L0030-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/671d8a5c-5389-11f1-b3e2-01aa75ed71a1.0006.02/DOC_1#id-4a011407-8cd6-4dd2-b6b6-502d1b649571",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0030-20260530|Article 6",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0030-20260530|Article 3(1), points (1)–(7)",
+      "question": "2014/30/EU Article 3(1), points (1)–(7)",
+      "source_snapshot": "sources/02014L0030-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/671d8a5c-5389-11f1-b3e2-01aa75ed71a1.0006.02/DOC_1#id-9732d47d-7b8b-4430-a1ac-a3a5cb00dbbf",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0030-20260530|Article 3(1), points (1)–(7)",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0030-20260530|Article 3(2)",
+      "question": "2014/30/EU Article 3(2)",
+      "source_snapshot": "sources/02014L0030-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/671d8a5c-5389-11f1-b3e2-01aa75ed71a1.0006.02/DOC_1#id-9732d47d-7b8b-4430-a1ac-a3a5cb00dbbf",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0030-20260530|Article 3(2)",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0030-20260530|Article 19(1)",
+      "question": "2014/30/EU Article 19(1)",
+      "source_snapshot": "sources/02014L0030-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/671d8a5c-5389-11f1-b3e2-01aa75ed71a1.0006.02/DOC_1#id-786a1bee-c187-4563-a553-dfdfcc347732",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0030-20260530|Article 19(1)",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0030-20260530|Annex I 1",
+      "question": "2014/30/EU Annex I 1",
+      "source_snapshot": "sources/02014L0030-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/671d8a5c-5389-11f1-b3e2-01aa75ed71a1.0006.02/DOC_1#id-2d6189a1-7a3e-4689-85ea-c11f5f269d4f",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0030-20260530|Annex I 1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0030-20260530|Annex I 2",
+      "question": "2014/30/EU Annex I 2",
+      "source_snapshot": "sources/02014L0030-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/671d8a5c-5389-11f1-b3e2-01aa75ed71a1.0006.02/DOC_1#id-368e8aa2-beb7-4120-99e5-f074e87fea79",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0030-20260530|Annex I 2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0035-20260530|Article 1",
+      "question": "2014/35/EU Article 1",
+      "source_snapshot": "sources/02014L0035-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/28a368e1-2d74-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-55cfc7da-caa3-4c1c-bcb1-dd7cdd9237cf",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0035-20260530|Article 1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0035-20260530|Article 3",
+      "question": "2014/35/EU Article 3",
+      "source_snapshot": "sources/02014L0035-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/28a368e1-2d74-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-7a29eabf-2ad4-4ad1-abc9-f1ebd7df445a",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0035-20260530|Article 3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0035-20260530|Article 27",
+      "question": "2014/35/EU Article 27",
+      "source_snapshot": "sources/02014L0035-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/28a368e1-2d74-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-259bf4db-1e5b-42ea-94c2-f53ac3eafb23",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0035-20260530|Article 27",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0035-20260530|Annex I 1",
+      "question": "2014/35/EU Annex I 1",
+      "source_snapshot": "sources/02014L0035-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/28a368e1-2d74-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-a9635706-577d-42bf-9914-09936c4e727f",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0035-20260530|Annex I 1",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0035-20260530|Annex I 2",
+      "question": "2014/35/EU Annex I 2",
+      "source_snapshot": "sources/02014L0035-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/28a368e1-2d74-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-b445e5ac-f9f0-499b-a3e1-9954e212f676",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0035-20260530|Annex I 2",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0035-20260530|Annex I 3",
+      "question": "2014/35/EU Annex I 3",
+      "source_snapshot": "sources/02014L0035-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/28a368e1-2d74-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-05641770-5618-4a12-b325-ac358f6655dc",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0035-20260530|Annex I 3",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    },
+    {
+      "key": "02014L0035-20260530|Annex II",
+      "question": "2014/35/EU Annex II",
+      "source_snapshot": "sources/02014L0035-20260530.en.xhtml",
+      "link": "https://publications.europa.eu/resource/cellar/28a368e1-2d74-11f1-906d-01aa75ed71a1.0007.02/DOC_1#id-e21ffb90-05a8-4d13-a4f7-0638f7cd4a73",
+      "anchor_exists": true,
+      "first": {
+        "key": "02014L0035-20260530|Annex II",
+        "method": "exact",
+        "score": null
+      },
+      "first_exact": true
+    }
+  ],
+  "benchmark": [
+    {
+      "id": "Q01",
+      "question": "For complete warehouse machinery governed by Directive 2006/42/EC, who must act before placing it on the market, and what must they do under Article 5(1)?",
+      "required_keys": [
+        "02006L0042-20260530|Article 5"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": 1.97736394405365
+        },
+        {
+          "key": "02006L0042-20260530|Article 2",
+          "method": "bm25",
+          "score": 5.978408336639404
+        },
+        {
+          "key": "02006L0042-20260530|Article 13",
+          "method": "bm25",
+          "score": 5.707993507385254
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.5.1",
+          "method": "bm25",
+          "score": 5.566845417022705
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": 1.97736394405365
+        },
+        {
+          "key": "02006L0042-20260530|Article 2",
+          "method": "bm25",
+          "score": 5.978408336639404
+        },
+        {
+          "key": "02006L0042-20260530|Article 13",
+          "method": "bm25",
+          "score": 5.707993507385254
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.5.1",
+          "method": "bm25",
+          "score": 5.566845417022705
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Article 5": 1
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q02",
+      "question": "Under Directive 2006/42/EC Annex I General Principles, how does the risk assessment address intended use and foreseeable misuse?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I General Principles"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I General Principles",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.2",
+          "method": "bm25",
+          "score": 7.052829742431641
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4.1",
+          "method": "bm25",
+          "score": 5.813370227813721
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.1",
+          "method": "bm25",
+          "score": 5.084512710571289
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.A",
+          "method": "bm25",
+          "score": 3.676227569580078
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I General Principles",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.2",
+          "method": "bm25",
+          "score": 7.052829742431641
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4.1",
+          "method": "bm25",
+          "score": 5.813370227813721
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.1",
+          "method": "bm25",
+          "score": 5.084512710571289
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.A",
+          "method": "bm25",
+          "score": 3.676227569580078
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I General Principles": 1
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q03",
+      "question": "When is unplugging enough to isolate electrically powered machinery from its energy supply, and how should remaining energy be handled under Annex I 1.6.3?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 1.6.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.6.3",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.6",
+          "method": "bm25",
+          "score": 5.204277992248535
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.1",
+          "method": "bm25",
+          "score": 4.468447685241699
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.2",
+          "method": "bm25",
+          "score": 4.415477275848389
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4.2",
+          "method": "bm25",
+          "score": 4.296964645385742
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.6.3",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.6",
+          "method": "bm25",
+          "score": 5.204277992248535
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.1",
+          "method": "bm25",
+          "score": 4.468447685241699
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.2",
+          "method": "bm25",
+          "score": 4.415477275848389
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4.2",
+          "method": "bm25",
+          "score": 4.296964645385742
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 1.6.3": 1
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q04",
+      "question": "Under Directive 2006/42/EC Annex VII A, for how long must the technical file be available to competent authorities after manufacture?",
+      "required_keys": [
+        "02006L0042-20260530|Annex VII A"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 8.315266609191895
+        },
+        {
+          "key": "02006L0042-20260530|Annex VIII",
+          "method": "bm25",
+          "score": 6.538036346435547
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.B",
+          "method": "bm25",
+          "score": 5.229588031768799
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 4.674209117889404
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 8.315266609191895
+        },
+        {
+          "key": "02006L0042-20260530|Annex VIII",
+          "method": "bm25",
+          "score": 6.538036346435547
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.B",
+          "method": "bm25",
+          "score": 5.229588031768799
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 4.674209117889404
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex VII A": 1
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q05",
+      "question": "How do the emergency stop rules and travelling function requirements differ for a warehouse AMR?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 3.3.3",
+        "02006L0042-20260530|Annex I 1.2.4.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 4.664210319519043
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 4.188694953918457
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 4.075830459594727
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.5",
+          "method": "bm25",
+          "score": 3.722043514251709
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 2.9853692054748535
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 4.664210319519043
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 4.188694953918457
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 4.075830459594727
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.5",
+          "method": "bm25",
+          "score": 3.722043514251709
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 2.9853692054748535
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 3.3.3": 1,
+        "02006L0042-20260530|Annex I 1.2.4.3": 2
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q06",
+      "question": "Under Directive 2006/42/EC Annex I 1.5.1, what governs conformity assessment and placing complete machinery on the market for electrical hazards? What scope test applies separately to electrical equipment under Directive 2014/35/EU Article 1?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 1.5.1",
+        "02014L0035-20260530|Article 1",
+        "02014L0035-20260530|Annex II"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.5.1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 9.369621276855469
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 8.358981132507324
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 7.849348545074463
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.5.1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 9.369621276855469
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 8.358981132507324
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 7.849348545074463
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 1.5.1": 1,
+        "02014L0035-20260530|Article 1": 2,
+        "02014L0035-20260530|Annex II": 3
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q07",
+      "question": "For equipment covered by Directive 2014/30/EU, what do Article 6 and Annex I 1 require regarding electromagnetic emissions and immunity?",
+      "required_keys": [
+        "02014L0030-20260530|Article 6",
+        "02014L0030-20260530|Annex I 1"
+      ],
+      "ranked": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(1), points (1)–(7)",
+          "method": "bm25",
+          "score": 7.678410530090332
+        },
+        {
+          "key": "02014L0030-20260530|Article 2",
+          "method": "bm25",
+          "score": 7.609050750732422
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 6.0003156661987305
+        }
+      ],
+      "selected": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(1), points (1)–(7)",
+          "method": "bm25",
+          "score": 7.678410530090332
+        },
+        {
+          "key": "02014L0030-20260530|Article 2",
+          "method": "bm25",
+          "score": 7.609050750732422
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 6.0003156661987305
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0030-20260530|Article 6": 1,
+        "02014L0030-20260530|Annex I 1": 2
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q08",
+      "question": "What AC and DC voltage ranges does Directive 2014/35/EU Article 1 specify and where can I check the exclusions?",
+      "required_keys": [
+        "02014L0035-20260530|Article 1",
+        "02014L0035-20260530|Annex II"
+      ],
+      "ranked": [
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 3.2314469814300537
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 3",
+          "method": "bm25",
+          "score": 4.770744323730469
+        },
+        {
+          "key": "02014L0035-20260530|Article 27",
+          "method": "bm25",
+          "score": 4.691864013671875
+        },
+        {
+          "key": "02014L0035-20260530|Article 3",
+          "method": "bm25",
+          "score": 4.584344863891602
+        }
+      ],
+      "selected": [
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 3.2314469814300537
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 3",
+          "method": "bm25",
+          "score": 4.770744323730469
+        },
+        {
+          "key": "02014L0035-20260530|Article 27",
+          "method": "bm25",
+          "score": 4.691864013671875
+        },
+        {
+          "key": "02014L0035-20260530|Article 3",
+          "method": "bm25",
+          "score": 4.584344863891602
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0035-20260530|Article 1": 1,
+        "02014L0035-20260530|Annex II": 2
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q09",
+      "question": "Does Directive 2014/35/EU cover a separately marketed charger if its rated AC and DC voltages and any Annex II exclusion are unknown?",
+      "required_keys": [
+        "02014L0035-20260530|Article 1",
+        "02014L0035-20260530|Annex II"
+      ],
+      "ranked": [
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "related",
+          "score": 9.412969589233398
+        },
+        {
+          "key": "02014L0035-20260530|Article 3",
+          "method": "bm25",
+          "score": 5.140772342681885
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 3",
+          "method": "bm25",
+          "score": 4.801664352416992
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 1",
+          "method": "bm25",
+          "score": 4.433959484100342
+        }
+      ],
+      "selected": [
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "related",
+          "score": 9.412969589233398
+        },
+        {
+          "key": "02014L0035-20260530|Article 3",
+          "method": "bm25",
+          "score": 5.140772342681885
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 3",
+          "method": "bm25",
+          "score": 4.801664352416992
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 1",
+          "method": "bm25",
+          "score": 4.433959484100342
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0035-20260530|Article 1": 2,
+        "02014L0035-20260530|Annex II": 1
+      },
+      "same_candidate_sequence_as_previous": true
+    },
+    {
+      "id": "Q10",
+      "question": "What do Articles 51, 52 and 54 of Regulation (EU) 2023/1230 say about a warehouse AMR placed on the market after 20 January 2027?",
+      "required_keys": [],
+      "ranked": [],
+      "selected": [],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {},
+      "same_candidate_sequence_as_previous": true
+    }
+  ],
+  "targeted_english": [
+    {
+      "id": "R01",
+      "question": "2006/42/EC Article 5(1)",
+      "required_keys": [
+        "02006L0042-20260530|Article 5"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": 0.18422846496105194
+        },
+        {
+          "key": "02006L0042-20260530|Article 3",
+          "method": "bm25",
+          "score": 1.1436598300933838
+        },
+        {
+          "key": "02006L0042-20260530|Article 12",
+          "method": "bm25",
+          "score": 1.0501313209533691
+        },
+        {
+          "key": "02006L0042-20260530|Article 16",
+          "method": "bm25",
+          "score": 1.0018891096115112
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": 0.18422846496105194
+        },
+        {
+          "key": "02006L0042-20260530|Article 3",
+          "method": "bm25",
+          "score": 1.1436598300933838
+        },
+        {
+          "key": "02006L0042-20260530|Article 12",
+          "method": "bm25",
+          "score": 1.0501313209533691
+        },
+        {
+          "key": "02006L0042-20260530|Article 16",
+          "method": "bm25",
+          "score": 1.0018891096115112
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Article 5": 1
+      }
+    },
+    {
+      "id": "R02",
+      "question": "2006/42/EC Article 16",
+      "required_keys": [
+        "02006L0042-20260530|Article 16"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Article 16",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 2.1730284690856934
+        },
+        {
+          "key": "02006L0042-20260530|Article 3",
+          "method": "bm25",
+          "score": 1.1436598300933838
+        },
+        {
+          "key": "02006L0042-20260530|Annex IV",
+          "method": "bm25",
+          "score": 1.0985102653503418
+        },
+        {
+          "key": "02006L0042-20260530|Article 12",
+          "method": "bm25",
+          "score": 1.0501313209533691
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Article 16",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 2.1730284690856934
+        },
+        {
+          "key": "02006L0042-20260530|Article 3",
+          "method": "bm25",
+          "score": 1.1436598300933838
+        },
+        {
+          "key": "02006L0042-20260530|Annex IV",
+          "method": "bm25",
+          "score": 1.0985102653503418
+        },
+        {
+          "key": "02006L0042-20260530|Article 12",
+          "method": "bm25",
+          "score": 1.0501313209533691
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Article 16": 1
+      }
+    },
+    {
+      "id": "R03",
+      "question": "For equipment subject to 2014/30/EU, what do Article 6 and Annex I 1 require?",
+      "required_keys": [
+        "02014L0030-20260530|Article 6",
+        "02014L0030-20260530|Annex I 1"
+      ],
+      "ranked": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Article 19(1)",
+          "method": "bm25",
+          "score": 4.390984058380127
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 3.9555466175079346
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(1), points (1)–(7)",
+          "method": "bm25",
+          "score": 3.69758677482605
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 2",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "selected": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0030-20260530|Article 19(1)",
+          "method": "bm25",
+          "score": 4.390984058380127
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 3.9555466175079346
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(1), points (1)–(7)",
+          "method": "bm25",
+          "score": 3.69758677482605
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 2",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0030-20260530|Article 6": 1,
+        "02014L0030-20260530|Annex I 1": 2
+      }
+    },
+    {
+      "id": "R04",
+      "question": "Under Article 1 of 2014/35/EU and Article 6 of 2014/30/EU, what are their respective requirements?",
+      "required_keys": [
+        "02014L0035-20260530|Article 1",
+        "02014L0030-20260530|Article 6"
+      ],
+      "ranked": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 4.277663230895996
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 6.881746768951416
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 6.706316947937012
+        }
+      ],
+      "selected": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 4.277663230895996
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 6.881746768951416
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 6.706316947937012
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0035-20260530|Article 1": 2,
+        "02014L0030-20260530|Article 6": 1
+      }
+    },
+    {
+      "id": "R05",
+      "question": "What do Article 6 of 2014/30/EU and Article 1 of 2014/35/EU say?",
+      "required_keys": [
+        "02014L0035-20260530|Article 1",
+        "02014L0030-20260530|Article 6"
+      ],
+      "ranked": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 4.277663707733154
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 6.706316947937012
+        },
+        {
+          "key": "02014L0035-20260530|Article 27",
+          "method": "bm25",
+          "score": 6.307278156280518
+        }
+      ],
+      "selected": [
+        {
+          "key": "02014L0030-20260530|Article 6",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 4.277663707733154
+        },
+        {
+          "key": "02014L0030-20260530|Article 3(2)",
+          "method": "bm25",
+          "score": 6.706316947937012
+        },
+        {
+          "key": "02014L0035-20260530|Article 27",
+          "method": "bm25",
+          "score": 6.307278156280518
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0035-20260530|Article 1": 2,
+        "02014L0030-20260530|Article 6": 1
+      }
+    },
+    {
+      "id": "R06",
+      "question": "Directive 2006/42/EC Article 5 requires a technical file. For how many years must that file be made available to authorities?",
+      "required_keys": [
+        "02006L0042-20260530|Article 5",
+        "02006L0042-20260530|Annex VII A"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": 9.338382720947266
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 6.967513084411621
+        },
+        {
+          "key": "02006L0042-20260530|Annex VIII",
+          "method": "bm25",
+          "score": 5.628443717956543
+        },
+        {
+          "key": "02006L0042-20260530|Article 13",
+          "method": "bm25",
+          "score": 4.581601142883301
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": 9.338382720947266
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 6.967513084411621
+        },
+        {
+          "key": "02006L0042-20260530|Annex VIII",
+          "method": "bm25",
+          "score": 5.628443717956543
+        },
+        {
+          "key": "02006L0042-20260530|Article 13",
+          "method": "bm25",
+          "score": 4.581601142883301
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Article 5": 1,
+        "02006L0042-20260530|Annex VII A": 2
+      }
+    },
+    {
+      "id": "R07",
+      "question": "How long do we have to keep the technical documentation of a machine ready for authorities?",
+      "required_keys": [
+        "02006L0042-20260530|Annex VII A"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 4.793319225311279
+        },
+        {
+          "key": "02014L0030-20260530|Article 19(1)",
+          "method": "bm25",
+          "score": 4.4273529052734375
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "bm25",
+          "score": 3.5011210441589355
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.B",
+          "method": "bm25",
+          "score": 2.9145827293395996
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 2",
+          "method": "bm25",
+          "score": 2.7387137413024902
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 2",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 4.793319225311279
+        },
+        {
+          "key": "02014L0030-20260530|Article 19(1)",
+          "method": "bm25",
+          "score": 4.4273529052734375
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "bm25",
+          "score": 3.5011210441589355
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.B",
+          "method": "bm25",
+          "score": 2.9145827293395996
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 2",
+          "method": "bm25",
+          "score": 2.7387137413024902
+        },
+        {
+          "key": "02014L0030-20260530|Annex I 2",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex VII A": 3
+      }
+    },
+    {
+      "id": "R08",
+      "question": "Under Directive 2006/42/EC Annex VII, Part A, what is the retention period?",
+      "required_keys": [
+        "02006L0042-20260530|Annex VII A"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 2.8015010356903076
+        },
+        {
+          "key": "02006L0042-20260530|Annex VIII",
+          "method": "bm25",
+          "score": 2.611039638519287
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 2",
+          "method": "bm25",
+          "score": 2.5240073204040527
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.B",
+          "method": "bm25",
+          "score": 2.4296951293945312
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 2.8015010356903076
+        },
+        {
+          "key": "02006L0042-20260530|Annex VIII",
+          "method": "bm25",
+          "score": 2.611039638519287
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 2",
+          "method": "bm25",
+          "score": 2.5240073204040527
+        },
+        {
+          "key": "02006L0042-20260530|Annex II 1.B",
+          "method": "bm25",
+          "score": 2.4296951293945312
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex VII A": 1
+      }
+    },
+    {
+      "id": "R09",
+      "question": "Under 2006/42/EC §3.3.3, which ordinary stopping rules do not apply to travel?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 3.3.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 2.9601476192474365
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.1",
+          "method": "bm25",
+          "score": 2.951345443725586
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 2.3482728004455566
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.2",
+          "method": "bm25",
+          "score": 2.3196792602539062
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 2.9601476192474365
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.1",
+          "method": "bm25",
+          "score": 2.951345443725586
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 2.3482728004455566
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.2",
+          "method": "bm25",
+          "score": 2.3196792602539062
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 3.3.3": 1
+      }
+    },
+    {
+      "id": "R10",
+      "question": "Directive 2006/42/EC Annex I §1.2.4.3: can clearing the E-stop make the machine restart automatically?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 1.2.4.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 7.166149616241455
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 4.074789524078369
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 3.955141544342041
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.5",
+          "method": "bm25",
+          "score": 3.736395835876465
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 7.166149616241455
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 4.074789524078369
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 3.955141544342041
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.5",
+          "method": "bm25",
+          "score": 3.736395835876465
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 1.2.4.3": 1
+      }
+    },
+    {
+      "id": "R11",
+      "question": "If someone unlocks an e-stop, may the device itself start moving again?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 1.2.4.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 8.052245140075684
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 6.057353973388672
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 5.358750343322754
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 5.187289714813232
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.4.3",
+          "method": "bm25",
+          "score": 4.437119960784912
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 8.052245140075684
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 6.057353973388672
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 5.358750343322754
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 5.187289714813232
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.4.3",
+          "method": "bm25",
+          "score": 4.437119960784912
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 1.2.4.3": 1
+      }
+    },
+    {
+      "id": "R12",
+      "question": "What happens if a remote-controlled warehouse AMR loses its validation signal?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 3.3.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 6.137378692626953
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3",
+          "method": "bm25",
+          "score": 4.295587539672852
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.6.1",
+          "method": "bm25",
+          "score": 3.279697895050049
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.1.1",
+          "method": "bm25",
+          "score": 2.4149603843688965
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 1.8906841278076172
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 6.137378692626953
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3",
+          "method": "bm25",
+          "score": 4.295587539672852
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.6.1",
+          "method": "bm25",
+          "score": 3.279697895050049
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.1.1",
+          "method": "bm25",
+          "score": 2.4149603843688965
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 1.8906841278076172
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 3.3.3": 1
+      }
+    },
+    {
+      "id": "R13",
+      "question": "A standalone industrial charger is designed for 48 V DC only. Does it meet the voltage scope of Directive 2014/35/EU Article 1?",
+      "required_keys": [
+        "02014L0035-20260530|Article 1"
+      ],
+      "ranked": [
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 4.506660461425781
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 3",
+          "method": "bm25",
+          "score": 6.300308704376221
+        },
+        {
+          "key": "02014L0035-20260530|Article 3",
+          "method": "bm25",
+          "score": 5.316932678222656
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 4.727471351623535
+        }
+      ],
+      "selected": [
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "exact",
+          "score": null
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "related",
+          "score": 4.506660461425781
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 3",
+          "method": "bm25",
+          "score": 6.300308704376221
+        },
+        {
+          "key": "02014L0035-20260530|Article 3",
+          "method": "bm25",
+          "score": 5.316932678222656
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 4.727471351623535
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0035-20260530|Article 1": 1
+      }
+    },
+    {
+      "id": "R14",
+      "question": "Are household wall socket outlets excluded from the low-voltage rules?",
+      "required_keys": [
+        "02014L0035-20260530|Annex II"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Article 1",
+          "method": "bm25",
+          "score": 4.597253799438477
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "bm25",
+          "score": 3.8123245239257812
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 1.7590956687927246
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "bm25",
+          "score": 1.3714925050735474
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 1.3539464473724365
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Article 1",
+          "method": "bm25",
+          "score": 4.597253799438477
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "bm25",
+          "score": 3.8123245239257812
+        },
+        {
+          "key": "02014L0035-20260530|Annex I 2",
+          "method": "bm25",
+          "score": 1.7590956687927246
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "bm25",
+          "score": 1.3714925050735474
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 1.3539464473724365
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0035-20260530|Annex II": 2
+      }
+    },
+    {
+      "id": "R15",
+      "question": "What are the obligations before putting a warehouse robot into service?",
+      "required_keys": [
+        "02006L0042-20260530|Article 5"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.5.1",
+          "method": "bm25",
+          "score": 3.2675728797912598
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 3.1581742763519287
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.1",
+          "method": "bm25",
+          "score": 1.8909039497375488
+        },
+        {
+          "key": "02006L0042-20260530|Article 2",
+          "method": "bm25",
+          "score": 1.7982285022735596
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4",
+          "method": "bm25",
+          "score": 1.7606010437011719
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.5.1",
+          "method": "bm25",
+          "score": 3.2675728797912598
+        },
+        {
+          "key": "02006L0042-20260530|Article 5",
+          "method": "bm25",
+          "score": 3.1581742763519287
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.1",
+          "method": "bm25",
+          "score": 1.8909039497375488
+        },
+        {
+          "key": "02006L0042-20260530|Article 2",
+          "method": "bm25",
+          "score": 1.7982285022735596
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4",
+          "method": "bm25",
+          "score": 1.7606010437011719
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII A",
+          "method": "related",
+          "score": null
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Article 5": 2
+      }
+    }
+  ],
+  "paired_english": [
+    {
+      "id": "P01",
+      "question": "If you release the latch after pressing emergency stop, does the machine restart?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 1.2.4.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 9.079103469848633
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 7.7544331550598145
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 2.8507628440856934
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 2.75189208984375
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.6",
+          "method": "bm25",
+          "score": 2.553741216659546
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 9.079103469848633
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 7.7544331550598145
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 2.8507628440856934
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 2.75189208984375
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.6",
+          "method": "bm25",
+          "score": 2.553741216659546
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 1.2.4.3": 1
+      }
+    },
+    {
+      "id": "P02",
+      "question": "If a protective device has failed or is missing a component, must moving parts stop?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 1.4.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.4.3",
+          "method": "bm25",
+          "score": 5.331035137176514
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.6",
+          "method": "bm25",
+          "score": 4.403197288513184
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.1",
+          "method": "bm25",
+          "score": 4.0065789222717285
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.9",
+          "method": "bm25",
+          "score": 3.7191245555877686
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.8.2",
+          "method": "bm25",
+          "score": 3.2747292518615723
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.4.3",
+          "method": "bm25",
+          "score": 5.331035137176514
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.6",
+          "method": "bm25",
+          "score": 4.403197288513184
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.1",
+          "method": "bm25",
+          "score": 4.0065789222717285
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.9",
+          "method": "bm25",
+          "score": 3.7191245555877686
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.8.2",
+          "method": "bm25",
+          "score": 3.2747292518615723
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.4.1",
+          "method": "bm25",
+          "score": 1.8391436338424683
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 1.4.3": 1
+      }
+    },
+    {
+      "id": "P03",
+      "question": "Will resetting the emergency stop make the equipment restart?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 1.2.4.3"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 9.079103469848633
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 5.246344566345215
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 3.451348066329956
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 2.5759923458099365
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 2.321481704711914
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.3",
+          "method": "bm25",
+          "score": 9.079103469848633
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.3",
+          "method": "bm25",
+          "score": 5.246344566345215
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.4.4",
+          "method": "bm25",
+          "score": 3.451348066329956
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.3.3",
+          "method": "bm25",
+          "score": 2.5759923458099365
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.2.2",
+          "method": "bm25",
+          "score": 2.321481704711914
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 1.2.4.3": 1
+      }
+    },
+    {
+      "id": "P04",
+      "question": "How should the battery housing prevent electrolyte spillage, and how should the battery be disconnected?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I 3.5.1"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.5.1",
+          "method": "bm25",
+          "score": 12.795075416564941
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.7",
+          "method": "bm25",
+          "score": 4.552927017211914
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.4.6",
+          "method": "bm25",
+          "score": 3.0943045616149902
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.8.1",
+          "method": "bm25",
+          "score": 2.982621669769287
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.1",
+          "method": "bm25",
+          "score": 2.8943235874176025
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 3.5.1",
+          "method": "bm25",
+          "score": 12.795075416564941
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.7",
+          "method": "bm25",
+          "score": 4.552927017211914
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 3.4.6",
+          "method": "bm25",
+          "score": 3.0943045616149902
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.3.8.1",
+          "method": "bm25",
+          "score": 2.982621669769287
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.1",
+          "method": "bm25",
+          "score": 2.8943235874176025
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I 3.5.1": 1
+      }
+    },
+    {
+      "id": "P05",
+      "question": "How should the manufacturer consider intended use and reasonably foreseeable misuse in the risk assessment?",
+      "required_keys": [
+        "02006L0042-20260530|Annex I General Principles"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.2",
+          "method": "bm25",
+          "score": 6.737764358520508
+        },
+        {
+          "key": "02006L0042-20260530|Annex I General Principles",
+          "method": "bm25",
+          "score": 5.761811256408691
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4.1",
+          "method": "bm25",
+          "score": 5.23140287399292
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.1",
+          "method": "bm25",
+          "score": 4.82332181930542
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 3.127903699874878
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.2",
+          "method": "bm25",
+          "score": 6.737764358520508
+        },
+        {
+          "key": "02006L0042-20260530|Annex I General Principles",
+          "method": "bm25",
+          "score": 5.761811256408691
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.4.1",
+          "method": "bm25",
+          "score": 5.23140287399292
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.1.1",
+          "method": "bm25",
+          "score": 4.82332181930542
+        },
+        {
+          "key": "02006L0042-20260530|Annex VII B",
+          "method": "bm25",
+          "score": 3.127903699874878
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02006L0042-20260530|Annex I General Principles": 2
+      }
+    },
+    {
+      "id": "P06",
+      "question": "Does the Low Voltage Directive cover equipment rated at 750 V DC if it is intended for an explosive atmosphere?",
+      "required_keys": [
+        "02014L0035-20260530|Article 1",
+        "02014L0035-20260530|Annex II"
+      ],
+      "ranked": [
+        {
+          "key": "02006L0042-20260530|Article 1",
+          "method": "bm25",
+          "score": 5.7930145263671875
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "bm25",
+          "score": 5.09535026550293
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "bm25",
+          "score": 4.709925651550293
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.3",
+          "method": "bm25",
+          "score": 3.2918925285339355
+        },
+        {
+          "key": "02014L0030-20260530|Article 2",
+          "method": "bm25",
+          "score": 3.1139750480651855
+        }
+      ],
+      "selected": [
+        {
+          "key": "02006L0042-20260530|Article 1",
+          "method": "bm25",
+          "score": 5.7930145263671875
+        },
+        {
+          "key": "02014L0035-20260530|Article 1",
+          "method": "bm25",
+          "score": 5.09535026550293
+        },
+        {
+          "key": "02014L0035-20260530|Annex II",
+          "method": "bm25",
+          "score": 4.709925651550293
+        },
+        {
+          "key": "02006L0042-20260530|Annex I 1.7.3",
+          "method": "bm25",
+          "score": 3.2918925285339355
+        },
+        {
+          "key": "02014L0030-20260530|Article 2",
+          "method": "bm25",
+          "score": 3.1139750480651855
+        }
+      ],
+      "missing_ranked": [],
+      "missing_selected": [],
+      "required_rank": {
+        "02014L0035-20260530|Article 1": 2,
+        "02014L0035-20260530|Annex II": 3
+      }
+    }
+  ]
+}

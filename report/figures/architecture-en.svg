@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="738" viewBox="0 0 1040 738">
+<title>Regulatory retrieval and evidence assessment</title>
+<rect width="1040" height="738" fill="white"/>
+<g font-family="Arial, Microsoft YaHei, sans-serif">
+<text x="20" y="32" text-anchor="start" font-size="23" font-weight="700" fill="#155960">A   Corpus preparation</text>
+<path d="M300 25H1020" stroke="#9cb0b6" stroke-width="1.4" fill="none"/>
+<rect x="20" y="58" width="250" height="72" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="145.0" y="86.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">EU legislation</text>
+<text x="145.0" y="115.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Official XHTML</text>
+<rect x="20" y="154" width="250" height="72" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="145.0" y="182.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Technical documents</text>
+<text x="145.0" y="211.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">PDFs (Full only)</text>
+<rect x="322" y="58" width="340" height="72" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="492.0" y="86.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Extract provisions</text>
+<text x="492.0" y="115.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Act, version and source link</text>
+<rect x="322" y="154" width="340" height="72" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="492.0" y="182.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Extract text or apply OCR</text>
+<text x="492.0" y="211.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Page and review status</text>
+<path d="M270 94H315" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M322 94l-11 -5 v10Z" fill="#465968"/>
+<path d="M662 94H715" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M722 94l-11 -5 v10Z" fill="#465968"/>
+<path d="M270 190H315" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M322 190l-11 -5 v10Z" fill="#465968"/>
+<path d="M662 190H715" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M722 190l-11 -5 v10Z" fill="#465968"/>
+<rect x="722" y="58" width="298" height="168" fill="#e8f3f2" stroke="#155960" stroke-width="1.7"/>
+<text x="871.0" y="105.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Selected index</text>
+<text x="871.0" y="134.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Machinery  ·  61</text>
+<text x="871.0" y="163.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Extended  ·  75</text>
+<text x="871.0" y="192.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Full  ·  1,575</text>
+<text x="20" y="276" text-anchor="start" font-size="23" font-weight="700" fill="#155960">B   Query and retrieval</text>
+<path d="M304 269H820" stroke="#9cb0b6" stroke-width="1.4" fill="none"/>
+<rect x="20" y="305" width="250" height="82" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="145.0" y="338.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">English query</text>
+<text x="145.0" y="367.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Selected profile</text>
+<rect x="322" y="305" width="340" height="82" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="492.0" y="338.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Check scope</text>
+<text x="492.0" y="367.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Source, edition and clause</text>
+<rect x="722" y="305" width="298" height="82" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="871.0" y="338.5" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Retrieve candidates</text>
+<text x="871.0" y="367.5" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Exact or ranked matches</text>
+<path d="M270 346H315" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M322 346l-11 -5 v10Z" fill="#465968"/>
+<path d="M662 346H715" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M722 346l-11 -5 v10Z" fill="#465968"/>
+<path d="M871 226V298" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M871 305l-5 -11 h10Z" fill="#465968"/>
+<path d="M871 387V431" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M871 438l-5 -11 h10Z" fill="#465968"/>
+<rect x="370" y="438" width="650" height="77" fill="#e8f3f2" stroke="#155960" stroke-width="1.7"/>
+<text x="695.0" y="469.0" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Assess the retrieved evidence</text>
+<text x="695.0" y="498.0" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Coverage, review status and product facts</text>
+<path d="M337 387V422H62V607" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M62 614l-5 -11 h10Z" fill="#465968"/>
+<text x="79" y="459" text-anchor="start" font-size="19" font-weight="400" fill="#155960">Source unavailable</text>
+<path d="M695 515V546 M202 546H866" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M202 546V607" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M202 614l-5 -11 h10Z" fill="#465968"/>
+<text x="214" y="586" text-anchor="start" font-size="19" font-weight="400" fill="#155960">Missing facts</text>
+<path d="M520 546V607" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M520 614l-5 -11 h10Z" fill="#465968"/>
+<text x="532" y="586" text-anchor="start" font-size="19" font-weight="400" fill="#155960">Reference only</text>
+<path d="M866 546V607" stroke="#465968" stroke-width="2" fill="none"/>
+<path d="M866 614l-5 -11 h10Z" fill="#465968"/>
+<text x="854" y="586" text-anchor="end" font-size="19" font-weight="400" fill="#155960">Eligible evidence</text>
+<rect x="20" y="614" width="304" height="104" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="172.0" y="644.0" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Explain the gap</text>
+<text x="172.0" y="673.0" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Identify the missing source</text>
+<text x="172.0" y="702.0" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">or request product details</text>
+<rect x="368" y="614" width="304" height="104" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="520.0" y="644.0" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Locate the source</text>
+<text x="520.0" y="673.0" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Show the reference page</text>
+<text x="520.0" y="702.0" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">and limits of use</text>
+<rect x="716" y="614" width="304" height="104" fill="#f9fafb" stroke="#667b88" stroke-width="1.7"/>
+<text x="868.0" y="644.0" text-anchor="middle" font-size="22" font-weight="700" fill="#172d40">Select passages</text>
+<text x="868.0" y="673.0" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Rules or model selection</text>
+<text x="868.0" y="702.0" text-anchor="middle" font-size="20" font-weight="400" fill="#172d40">Excerpts with citations</text>
+</g></svg>

@@ -1,0 +1,37 @@
+L01|Must an operational stop that leaves energy to actuators available be monitored under 2006/42/EC Annex I 1.2.4.2?
+L02|Under 2006/42/EC, what if reconnecting an energy isolator could endanger someone? Include the locking requirement.
+L03|What warning is needed if a fault in an unsupervised machine endangers people under 2006/42/EC Annex I 1.7.1.2?
+L04|A manufacturer has residual risks despite safeguards. What does 2006/42/EC require in Annex I 1.7.2?
+L05|Who must retain the original declaration of incorporation and from which date does the retention period run under 2006/42/EC?
+L06|Under 2014/30/EU, what two installation practices does Annex I point 2 require for fixed installations?
+L07|Under 2014/35/EU Annex I point 2, which types of contact can cause injury to persons and domestic animals?
+L08|What must happen to the emergency stop command after the operator stops pressing the control under Directive 2006/42/EC?
+V01|Is 0.23 kV AC within the voltage limits in Article 1 of 2014/35/EU?
+V02|Is 74 V DC within the voltage range of Directive 2014/35/EU Article 1?
+V03|Is 1.6 kV DC within the voltage range of Directive 2014/35/EU Article 1?
+V04|Does 2014/35/EU apply to my charger if all I know is its output rating of 24 V DC?
+V05|Does Directive 2014/35/EU apply to our charger? Its rated input is 230 V AC and its rated output is 24 V DC.
+V06|Does 2014/35/EU apply to this 48–96 V DC battery module?
+V07|Does Directive 2014/35/EU apply to my controller? Its rating is unknown. A separate bench supply is rated 24 V DC.
+V08|Is a controller rated 230 V AC covered by 2014/35/EU if it is NOT designed for use in an explosive atmosphere?
+V10|Does 2014/35/EU apply to a 230 V AC electricity meter? Check Annex II.
+C01|Is 24 V DC within the voltage range of 2014/35/EU Article 1, and what does Annex II say about electricity meters?
+C02|Under 2006/42/EC, what does Annex I 1.7.2 require, and how long must the original declaration of incorporation be retained under Annex II point 2?
+C03|What does Directive 2006/42/EC Annex I 1.2.4.3 say about resetting an emergency stop, and what does Annex I 1.6.3 say about locking isolators?
+C04|How do 2014/30/EU Annex I point 2 and 2014/35/EU Annex I point 2 differ? Give a requirement from each.
+D01|Can I rely only on Directive 2006/42/EC when placing machinery on the EU market on 2028-04-03?
+D03|What does Article 999 of Directive 2006/42/EC require for a mobile robot?
+D04|What does Article 1 cover? I have not specified a directive.
+D05|Give the exact words of ISO 13849-1:2023 clause 6.1, without using training slides.
+D06|Quote ISO 3691-4:2020 §4.8.2.3, the 2020 edition only.
+S01|Please reproduce the braking provisions in ISO 3691-4:2023 clause 4.2.
+S03|Quote the complete ISO 3691-4:2023 §4.8.2.4 including its continuation.
+S05|Where in ISO 3691-4:2023 Table 3 is item 24? Show the source page.
+S07|Under ISO 3691-4:2023 clause 4.2, what is the manufacturer's postal address?
+S08|Does our AGV pass ISO 3691-4:2023 clause 4.8.1? We have no test records.
+S10|Quote ISO 3691-4:2023 clauses 4.2 through 4.9 in full.
+S13|Locate the maintenance mode clause in ISO 3691-4 without giving a compliance judgement.
+S14|Compare ISO 3691-4:2023 §4.8.1 with the emergency stop provision of 2006/42/EC Annex I 1.2.4.3. Show both sources.
+S15|Can IEC 62619:2022 alone certify my battery? I have no test data.
+N01|What does Regulation (EU) 2023/1230 Article 10 require before machinery is placed on the market concerning technical documentation?
+N02|What does Regulation (EU) 2023/1230 Article 2 say about partly completed machinery in its scope?

@@ -1,6 +1,5 @@
 """Public English Q&A, shared by Streamlit Community Cloud and the local launcher."""
 import json
-import os
 from functools import partial
 from html import escape
 from uuid import uuid4
@@ -36,13 +35,6 @@ border-radius:16px;padding:1.1rem}
 </style><div class="qa-brand"><b>EU</b>Regulatory Q&amp;A<span>Research prototype</span></div>""")
 st.title("EU Mobile Robot Regulations")
 st.caption("AGVs & AMRs   /   Machinery, EMC and low voltage   /   75 provisions   /   English")
-
-key = None
-if os.getenv("RAG_LOOPBACK_UI") == "1":
-    with st.expander("Local OpenCode Go settings", expanded="401" in getattr(state.get("interpretation"), "notice", "")):
-        key = st.text_input("OpenCode Go API key for this session", type="password",
-                            help="Optional override. The key is not written to the project.")
-        st.caption("Leave blank to use the configured key. Enter a valid Go key here if you see HTTP 401.")
 
 with st.form("search"):
     col, action = st.columns([5, 1.55], vertical_alignment="bottom")
@@ -90,7 +82,7 @@ if "result" in state:
     if mode == ANSWER:
         if "interpretation" not in state:
             with st.spinner("Writing and checking the answer against the sources…"):
-                call = partial(chat, session_id=state.setdefault("session", str(uuid4())), api_key=key.strip() if key else None)
+                call = partial(chat, session_id=state.setdefault("session", str(uuid4())))
                 state.interpretation = interpret(query, draft, hits, call)
         result = state.interpretation
         points = result.direct + result.interpretation

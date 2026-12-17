@@ -92,9 +92,9 @@ def search(question, enabled=False):
     return answer.draft, [e.hit for e in answer.evidence], "OpenCode Go" if selector.used else "Rules"
 
 
-def chat(messages, schema, *, session_id, api_key=None):
+def chat(messages, schema, *, session_id):
     """One bounded call per writing or checking pass. Only public passages reach this adapter."""
-    key = api_key or os.getenv("OPENCODE_API_KEY")
+    key = os.getenv("OPENCODE_API_KEY")
     if not key:
         raise GenerationError("Generation unavailable.")
     reserve_call()

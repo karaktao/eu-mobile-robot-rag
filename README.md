@@ -8,7 +8,7 @@ The shared interface opens in **Answer & interpretation** mode. OpenCode Go rece
 
 ## Semester project
 
-[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) · [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/codex/streamlit-demo)
+[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) Â· [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/codex/streamlit-demo)
 
 Choose a sample question to inspect the cited source text. The demonstration searches the 75 Extended provisions. The main experiments in Chapter 5 used the local application with synthesis off.
 
@@ -32,7 +32,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe start_opencode.py
 ```
 
-The shared interface uses the same 75 provisions as the hosted demo. Supply a valid Go key in **Local OpenCode Go settings** for the session, or use OPENCODE_API_KEY or the OpenCode CLI's opencode-go API credential. After changing a key, resubmit the question. Never commit keys.
+The shared interface uses the same 75 provisions as the hosted demo. The server reads OPENCODE_API_KEY from Streamlit secrets or the environment. Without a project secrets file or environment key, the local launcher uses the OpenCode CLI's opencode-go API credential. Restart after changing credentials. Never commit keys.
 
 ## Reproduce the local research application
 
@@ -80,7 +80,7 @@ ollama pull all-minilm:22m
 .\.venv\Scripts\python.exe -X utf8 -m eval.smoke_library
 ```
 
-Select **Regulations & local standards library** in Streamlit or use `--profile full`. For example, search for `ISO 3691-4:2023 §4.8.2.4` to see both checked pages. Use `ISO 3691-4 Table A.1 case 10b` to inspect the rotated source. The [24-question ranking comparison](eval/english_retrieval.txt) evaluates specific clauses or physical pages.
+Select **Regulations & local standards library** in Streamlit or use `--profile full`. For example, search for `ISO 3691-4:2023 Â§4.8.2.4` to see both checked pages. Use `ISO 3691-4 Table A.1 case 10b` to inspect the rotated source. The [24-question ranking comparison](eval/english_retrieval.txt) evaluates specific clauses or physical pages.
 
 English is the supported query language. Original files remain available in the archive. Chinese documents and French sections of the pinned bilingual editions are excluded from search. The full profile uses exact references first, then BM25 and local MiniLM embeddings with reciprocal rank fusion and heading weights. The vector cache in `corpus/.local/english-v1.npz` contains content hashes and embeddings. Rebuild it after ingestion. Unchanged windows are reused if the local model digest matches. Search falls back to BM25 if local embeddings are unavailable. Keep the index private alongside the source PDFs.
 

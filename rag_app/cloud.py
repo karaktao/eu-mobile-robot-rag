@@ -75,7 +75,11 @@ def search(question, enabled=False):
     try:
         answer = service.answer(question)
     except GenerationError as exc:
-        hits = select_evidence(service.retrieve(question))
+        expanded = question
+        if (not enabled and re.search(r"\bunattended\b", question, re.I)
+                and re.search(r"\b(?:alert|alarm|warn|malfunction|fault)", question, re.I)):
+            expanded += " unsupervised machinery fault warning devices"
+        hits = select_evidence(service.retrieve(expanded))
         if not enabled:
             return None, hits, "Source lookup"
         # Never display the remote response, credentials or request content.
@@ -102,7 +106,7 @@ def chat(messages, schema, *, session_id):
     data = response_json(
         "https://opencode.ai/inference/go/openai/v1/chat/completions",
         {"model": "deepseek-v4.1-flash", "messages": messages, "max_tokens": 1600,
-         "reasoning_effort": "low", "response_format": {"type": "json_object"}},
+         "thinking": {"type": "disabled"}, "response_format": {"type": "json_object"}},
         {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0",
          "x-opencode-session": session_id}, timeout=20,
     )

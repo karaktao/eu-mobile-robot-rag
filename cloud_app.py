@@ -103,30 +103,43 @@ if "result" in state:
                             with st.expander(f"S{i} · {c.act_id} / {c.clause_id}"):
                                 st.text(c.text)
                 started = perf_counter()
+                durations = []
                 with st.spinner("Writing and checking the answer against the sources…"):
                     def call(messages, schema):
                         if perf_counter() < state.get("retry_auth_after", 0):
                             raise GenerationError("HTTP 401")
+                        sent = perf_counter()
                         try:
                             return chat(messages, schema, session_id=state.setdefault("session", str(uuid4())))
                         except GenerationError as error:
                             if "HTTP 401" in str(error):
                                 state.retry_auth_after = perf_counter() + 60
                             raise
+                        finally:
+                            durations.append(perf_counter() - sent)
 
                     result = interpret(query, draft, hits, call)
                 preview.empty()
+                if (initial.direct and initial.clarify and "standards catalogue" in initial.clarify[-1]
+                        and result.direct and not result.notice):
+                    if not any("standard" in p.text.lower() for p in result.direct):
+                        initial.notice += "The model did not directly address the standards question."
+                        result = initial
+                    else:
+                        result.clarify = list(dict.fromkeys(initial.clarify + result.clarify))
+                        result.partial = True
                 state.interpretation = initial if initial.direct and (
                     not result.direct or (not result.interpretation and result.partial and initial.interpretation)
                 ) else result
-                if state.interpretation is initial:
+                if state.interpretation is initial and result is not initial:
                     initial.notice += result.notice or "The model could not confirm a complete answer."
                 if result.direct and not result.notice and state.interpretation is result:
                     if len(cache) >= 10:
                         cache.pop(next(iter(cache)))
                     cache[fingerprint] = result
                 if hits:
-                    st.caption(f"Answer processing · {perf_counter() - started:.1f} s")
+                    timing = [f"{label} {elapsed:.1f} s" for label, elapsed in zip(("Draft", "Review"), durations)]
+                    st.caption(" · ".join([f"Answer processing {perf_counter() - started:.1f} s", *timing]))
         result = state.interpretation
         points = result.direct + result.interpretation
         if result.clarify:

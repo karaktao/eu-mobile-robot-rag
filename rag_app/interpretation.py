@@ -42,7 +42,10 @@ WRITE = """Write an English answer based only on the supplied public legal texts
 {"direct":[{"text":"...","sources":["S1"]}],"interpretation":[{"text":"...","sources":["S1"]}],"clarify":["Which ...?"]}.
 Return all three arrays. Use 1-2 direct points, 1-3 interpretation points, and at most two
 clarification questions. Keep each point under 350 characters. No markdown or code fences.
-Directly address the question first. Explain how relevant provisions relate, including limits and
+Use fewer than 140 words in total. Omit background that was not requested.
+If asked which standards are mandatory for market access, answer that exact point first.
+If no list is provided, say so and distinguish essential requirements from harmonised standards.
+Do not include unrelated retention periods. Directly address the question first. Explain how relevant provisions relate, including limits and
 exceptions, in interpretation. One self-contained point per entry. Use the exact S labels, no inline
 citations. Preserve numbers and legal force. Do not infer mandatory standards, editions, approval,
 safety values or dates absent from the evidence. If facts are missing, explain the supported general
@@ -129,7 +132,14 @@ def interpret(question, draft, hits, chat):
         return result
     if chat is None:
         return fallback(question, draft, sources, result)
-    payload = dict(question=question, evidence=sources, missing=gaps)
+    # A rule-selected excerpt keeps the full relevant paragraph and avoids unrelated duties.
+    evidence = {ref: dict(src) for ref, src in sources.items()}
+    if draft and draft.status == "answered":
+        for ref, src in evidence.items():
+            quotes = [c.text for c in draft.claims if ref in c.evidence_ids]
+            if quotes and all(text in src["text"] for text in quotes):
+                src["text"] = "\n".join(quotes)
+    payload = dict(question=question, evidence=evidence, missing=gaps)
     if len(json.dumps(payload)) > 32000:
         result.notice = "Too much source text to review together. Ask about one provision at a time."
         return fallback(question, draft, sources, result)
@@ -152,7 +162,7 @@ def interpret(question, draft, hits, chat):
                 if not set(point.sources) <= sources.keys() or re.search(r"https?://|[<>\[\]]", point.text):
                     rejected = True
                     continue
-                body = " ".join(sources[k]["text"] for k in point.sources)
+                body = " ".join(evidence[k]["text"] for k in point.sources)
                 prose = point.text
                 for k in point.sources:
                     for label in ("act", "provision"):

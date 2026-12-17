@@ -85,3 +85,8 @@ def test_rephrased_and_out_of_scope_questions():
     assert not result.direct
     result = interpret("Who must act before placing partly completed machinery on the market?", None, h, None)
     assert not result.direct
+
+
+def test_unattended_machine_synonyms():
+    d, h, _ = search("How must an unattended machine alert people if it malfunctions?")
+    assert h[0].clause.clause_id == "Annex I 1.7.1.2"

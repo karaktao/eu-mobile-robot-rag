@@ -3,7 +3,7 @@
 ## A Proof-of-Concept Study
 
 **Semester Project Report**\
-**15 December 2026**\
+**17 December 2026**\
 **Student** Yi Huang\
 **Supervisor** Prof. Thibault Estier\
 **Live demo** [https://eu-mobile-robot-rag.streamlit.app/](https://eu-mobile-robot-rag.streamlit.app/)\
@@ -43,7 +43,7 @@ A reference-location request can be satisfied by finding the correct page. A que
 
 ### 2.3 Implications for this design
 
-The choice of output changes what a reviewer must inspect. In a generated summary, a reviewer must check whether the wording follows from the cited passage. Here the system displays the passage itself. The remaining risk is selection. For example, an exception can be copied accurately while the rule it qualifies is omitted. This led to a case-level check of requested conditions alongside the excerpt-level check of source identity.
+The choice of output changes what a reviewer must inspect. In a generated summary, a reviewer must check whether the wording follows from the cited passage. In the main experiment the system displays the passage itself. The remaining risk is selection. For example, an exception can be copied accurately while the rule it qualifies is omitted. This led to a case-level check of requested conditions alongside the excerpt-level check of source identity.
 
 ## 3. Research Method and Requirements
 
@@ -100,7 +100,7 @@ The public installation defaults to Extended when the local materials manifest i
 
 ![Corpus preparation and query processing](figures/architecture-en.svg)
 
-*Figure 4-1. (A) Preparation of legal records and local PDF references. (B) The selected index constrains retrieval. An unavailable source can be detected before search, whereas missing product facts can emerge after the relevant provision has been found.*
+*Figure 4-1. Baseline workflow. (A) Preparation of legal records and local PDF references. (B) The selected index constrains retrieval. An unavailable source can be detected before search, whereas missing product facts can emerge after the relevant provision has been found.*
 
 Official records retain their identifiers, version dates, source links and archived text. PDF processing retains page references and review status after text extraction or OCR. English filtering changed the searchable local inventory from 2,375 multilingual records to 1,575 English records without deleting the archived PDFs. The local vector index can contain several windows for one record. Retrieval maps window scores back to the source record. [Corpus loader](../rag_app/corpus.py) · [Semantic index](../rag_app/semantic.py)
 
@@ -120,7 +120,7 @@ The revision recognises selected series names, separates certain bibliographic r
 
 **Answer construction.** The answer service divides each provision into passages that can be selected individually and retains the link from each passage to its provision. It groups list items with their introductory text where applicable so that passages retain the context needed to interpret the items. For certain question patterns, such as a direct query about how long a technical file must remain available, the prototype selects passages using predefined rules. Other questions can proceed to model-based selection. In the local configuration, Qwen3 4B runs through Ollama and receives the question and candidate passages. It returns a structured list of passage identifiers. The application checks the format and verifies that every returned identifier belongs to the supplied passages, then displays the corresponding archived text with provision citations. [Passage construction and prompts](../rag_app/prompts.py) · [Answer service](../rag_app/service.py) · [Local setup](../README.md)
 
-A valid identifier establishes where an excerpt came from. Section 5 examines whether the chosen passages include the conditions and exceptions the question asks about.
+**Evidence-grounded answer generation.** An optional step added after the main experiment produces a short English answer from selected excerpts. Each sentence links to its sources. If the checks fail, the excerpts remain available (Appendix D). [Generation and checks](../rag_app/grounded.py)
 
 **Gap handling.** Before retrieval, the system checks whether explicitly requested legislation and provisions are in the selected index. If a matching record is unavailable, the interface explains the scope of the corpus or asks the user to check the reference. After retrieval, the answer service checks that the retained evidence still covers explicit references. The system reports an evidence gap when retrieval returns no candidates, the required provisions are absent from the retained evidence, or the model selects no supporting passage. [Coverage checks](../rag_app/coverage.py) · [Answer service](../rag_app/service.py)
 
@@ -128,7 +128,7 @@ For some questions, the relevant provisions are available and applicability stil
 
 ### 4.4 User interface and source traceability
 
-Figures 4-2 to 4-4 show Streamlit results in Extended (75 records, 2976d92). Appendix C gives the full questions. [Web interface](../app.py) · [Local setup](../README.md)
+Figures 4-2 to 4-4 show local Streamlit results in Extended (75 records, 2976d92). Appendix C gives the full questions. [Web interface](../app.py) · [Local setup](../README.md)
 
 In Q04 the highlighted source gives both the retention period and the starting point for series production.
 
@@ -275,9 +275,9 @@ For warehouse automated guided vehicles (AGVs) and autonomous mobile robots (AMR
 
 ## Appendix A. Reproduction
 
-Run the following commands at the project root after installing the locked dependencies and downloading Qwen3 4B to Ollama. Use a new output filename for each evaluation run.
-The [online demonstration](https://eu-mobile-robot-rag.streamlit.app/) searches the 75 Extended provisions. Its [hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/e053c2beb58212756d8c2a366906a2550afc8b36) offers optional OpenCode Go passage selection. The experiments reported here used the local configurations described in Chapter 4.
+The [online demonstration](https://eu-mobile-robot-rag.streamlit.app/) searches the 75 Extended provisions. Its [hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/40db21e215c5e40577ec84715e9cacf00f073663) supports optional OpenCode Go selection and synthesis. Leave synthesis off to reproduce Chapter 5.
 
+Run the following commands at the project root after installing the locked dependencies and downloading Qwen3 4B to Ollama. Use a new output filename for each evaluation run.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
@@ -352,3 +352,19 @@ The file [english-evaluation-2976d92.csv](evidence/english-evaluation-2976d92.cs
 | H028 | The system answered an unrelated request. | Compare the task and status fields. |
 
 The [evidence index](evidence/README.md) records the scope of each file. The Full summary omits licensed text and cannot independently establish whether a passage supports an answer.
+
+## Appendix D. Evidence-grounded answers
+
+**Scope.** The 17 December extension adds a short answer above the selected text. Figures 4-1 to 4-4 document the earlier workflow. The same index, ranking and passage selection feed both views. The reader can follow the citation from a sentence to the source and compare the wording with the excerpt.
+
+**Generation and review.** Only selected evidence from an answered question enters the generator. A missing product fact or a reference-only source blocks synthesis. The model returns sentences with passage numbers. The application rejects unknown numbers, checks numerical tokens against the cited text and requires coverage of the selected sources. A second call to the same model checks support and completeness. Both passes can make the same mistake. A valid link alone cannot establish that a statement follows from its source.
+
+**Online demonstration.** With generation enabled, Q04 returned a sentence citing S1. It retained the minimum period of ten years and distinguished manufacture of a single machine from production of the last unit in a series. For Q07 the application withheld the summary and displayed the excerpts. These two observations illustrate the interface behaviour. They do not estimate the accuracy of the hosted model.
+
+**Failure handling.** The hosted application uses Jev for optional passage selection and DeepSeek V4.1 Flash for writing and review. If the service fails, the reader can still inspect the original sources. A rule can restate the technical-file period when the entire selected sentence matches the known wording, including the condition for series production. The interface labels this fallback separately.
+
+**Retrieval replay.** A repeat of the 200 English searches on Full reproduced complete top-five coverage for 128 of 130 development cases and 39 of 45 reserved cases with targets. One query (D096) required a repeat after the embedding service fell back to lexical search. Only hybrid results enter these counts. The questions had already been used in Chapter 5. [Replay](evidence/retrieval-replay-20261217.jsonl)
+
+**Generation checks.** The local replay used Qwen3 4B with the archived excerpts held fixed. Fifty further English prompts reuse these evidence sets. Controlled responses test the application independently of model behaviour. Ten valid inputs passed. The other forty exercised invalid passage numbers, a negative completeness decision, missing evidence or facts, and invented quantities. All forty were withheld. [Questions](../eval/generation50.jsonl) · [Control results](evidence/generation-guards-20261217.jsonl)
+
+**Local results.** Qwen3 4B produced a displayed summary for Q04 alone among the original ten cases. Seven drafts failed the checks and two cases lacked the facts or evidence needed for synthesis. On the 50 additional prompts, only G01 produced a displayed answer. The other 29 substantive prompts yielded no summary. All ten gap cases and ten requests to invent quantities also yielded none. The low rate of displayed answers limits practical use. In Q01, for example, the draft garbled the directive number. These observations measure availability on reused evidence, not independent answer accuracy. [Ten cases](evidence/generation-ten-20261217.jsonl) · [Fifty cases](evidence/generation-fifty-20261217.jsonl)

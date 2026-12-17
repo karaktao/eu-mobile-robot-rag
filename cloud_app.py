@@ -1,100 +1,151 @@
-"""Streamlit Community Cloud entry point. Public sources only."""
+"""Public English Q&A, shared by Streamlit Community Cloud and the local launcher."""
 import json
 import os
 from functools import partial
+from html import escape
 from uuid import uuid4
 
 import streamlit as st
 
 from rag_app.cloud import chat, search
-from rag_app.grounded import eligible, synthesize
 from rag_app.config import ROOT
+from rag_app.interpretation import interpret
 
+MARKET = "What standards must be met before robots can be put into the European market?"
+ANSWER = "Answer & interpretation"
+ONLY = "Sources only"
+state = st.session_state
 st.set_page_config(page_title="EU Mobile Robot Regulations", layout="wide")
+st.html("""<style>
+.stApp {background:#f6f8fb;color:#172b41}
+.block-container {max-width:1080px;padding-top:3.5rem}
+.stApp [data-testid="stForm"], .st-key-answer_card {background:white;border:1px solid #d9e2ef;
+border-radius:16px;padding:1.1rem}
+.qa-brand {display:flex;align-items:center;gap:12px;font-weight:700;border-bottom:1px solid #dae2ec;padding-bottom:18px}
+.qa-brand b,.st-key-mode label:has(input:checked){background:#20579e;color:white}
+.qa-brand b{padding:7px 10px;border-radius:9px}
+.qa-brand span {margin-left:auto;color:#536980;font-weight:400;font-size:14px}
+.qa-answer{line-height:1.6;font-size:1.08rem;margin-bottom:10px}
+.qa-answer a {text-decoration:none;background:#eaf1fb;padding:2px 6px;border-radius:5px;color:#1d5598;font-size:.85rem}
+.qa-gap {background:#fff7e5;border-left:4px solid #d79720;padding:14px 18px;border-radius:6px}
+.qa-gap strong{color:#86530d}.qa-gap p{margin:6px 0}
+.st-key-mode [role=radiogroup]{gap:3px;background:#e9eff7;padding:4px;border-radius:10px;width:fit-content}
+.st-key-mode label{margin:0;padding:6px 12px;border-radius:7px;color:#21558f}
+.st-key-mode label>div:first-child{position:absolute;opacity:0}
+.st-key-mode label:focus-within{outline:2px solid #648ac6}
+</style><div class="qa-brand"><b>EU</b>Regulatory Q&amp;A<span>Research prototype</span></div>""")
 st.title("EU Mobile Robot Regulations")
-st.caption("English search  ·  75 provisions  ·  Machinery, EMC and low voltage  ·  30 May 2026")
-enabled = False
-summarize = False
-if os.getenv("OPENCODE_API_KEY"):
-    summarize = st.checkbox("Generate an evidence-grounded answer", value=False)
-    enabled = summarize or st.checkbox("Use OpenCode Go for passage selection only", value=False)
-    st.caption("When enabled, OpenCode Go may process your question and public excerpts for selection, writing and review. "
-               "Do not enter confidential information.")
-else:
-    st.caption("Source lookup and rule-based excerpts. No external model is active.")
+st.caption("AGVs & AMRs   /   Machinery, EMC and low voltage   /   75 provisions   /   English")
+
+key = None
+if os.getenv("RAG_LOOPBACK_UI") == "1":
+    with st.expander("Local OpenCode Go settings", expanded="401" in getattr(state.get("interpretation"), "notice", "")):
+        key = st.text_input("OpenCode Go API key for this session", type="password",
+                            help="Optional override. The key is not written to the project.")
+        st.caption("Leave blank to use the configured key. Enter a valid Go key here if you see HTTP 401.")
+
+with st.form("search"):
+    col, action = st.columns([5, 1.55], vertical_alignment="bottom")
+    question = col.text_area("Ask a question in English", key="query", label_visibility="collapsed",
+                             height=100, max_chars=800, placeholder=MARKET)
+    submitted = action.form_submit_button("View results →", type="primary", width="stretch")
 
 
 def choose(q):
-    st.session_state.query = q
-    st.session_state.run_example = True
+    state.query = q
+    state.run_example = True
 
 
-with st.form("search"):
-    col, action = st.columns([5, 1], vertical_alignment="bottom")
-    question = col.text_area("Search by provision or ask a question in English", key="query",
-                              height=100, max_chars=800, placeholder="How long must the technical file be available?")
-    submitted = action.form_submit_button("Ask" if summarize else "Search", type="primary", width="stretch")
-example = st.session_state.pop("run_example", False)
+examples = {row["id"]: row["question"] for row in map(
+    json.loads, (ROOT / "eval/questions.jsonl").read_text(encoding="utf-8-sig").splitlines())}
+with st.container(horizontal=True):
+    st.caption("Try a question")
+    for code, label in (("market", "Market access"), ("Q01", "Q01 · Manufacturer duties"),
+                        ("Q04", "Q04 · Technical file"), ("Q10", "Q10 · Missing source")):
+        st.button(label, key=code, type="tertiary", on_click=choose, args=(examples.get(code, MARKET),))
+with st.expander("More example questions"):
+    for code, q in examples.items():
+        if code not in {"Q01", "Q04", "Q10"}:
+            st.button(q, key=code, on_click=choose, args=(q,), width="stretch")
+
+mode = st.radio("Result view", [ANSWER, ONLY], horizontal=True, key="mode", label_visibility="collapsed")
+st.caption("Answer mode sends the question and public provisions to OpenCode Go. Do not enter confidential "
+           "information. Sources only runs without external inference.")
+example = state.pop("run_example", False)
 if submitted or example:
-    st.session_state.pop("result", None)
-    st.session_state.summary = ([], "")
+    state.pop("result", None)
+    state.pop("interpretation", None)
     try:
-        with st.spinner("Checking the selected provisions…"):
-            draft, hits, mode = search(question, enabled)
-        if summarize and eligible(draft):
-            with st.spinner("Writing and checking the answer against the excerpts…"):
-                clauses = {f"S{i}": hit.clause for i, hit in enumerate(hits, 1)}
-                session = st.session_state.setdefault("generation_session", str(uuid4()))
-                generate = partial(chat, session_id=session)
-                st.session_state.summary = synthesize(question, draft, clauses, generate)
-        st.session_state.result = (question, draft, hits, mode)
-    except ValueError as exc:
-        st.warning(str(exc))
+        with st.spinner("Searching the public provisions…"):
+            draft, hits, route = search(question, False)
+        state.result = (question, draft, hits, route)
+    except ValueError as error:
+        st.warning(str(error))
 
-if "result" in st.session_state:
-    query, draft, hits, mode = st.session_state.result
-    st.caption(f"Passage selection · {mode} · {len(hits)} retrieved sources")
+if "result" in state:
+    query, draft, hits, route = state.result
+    st.caption("Results for")
     st.text(query)
-    sentences, notice = st.session_state.get("summary", ([], ""))
-    if sentences:
-        with st.container(border=True):
-            st.subheader("Evidence-grounded answer")
-            for sentence, refs in sentences:
-                st.text(sentence)
-                st.markdown(" · ".join(f"[{ref}](#source-{ref})" for ref in refs))
-            if not notice:
-                st.caption("Generated with OpenCode Go · DeepSeek V4.1 Flash · Check the original excerpts.")
-    if notice:
-        st.info(notice)
-    if draft:
+    cited = set()
+    if mode == ANSWER:
+        if "interpretation" not in state:
+            with st.spinner("Writing and checking the answer against the sources…"):
+                call = partial(chat, session_id=state.setdefault("session", str(uuid4())), api_key=key)
+                state.interpretation = interpret(query, draft, hits, call)
+        result = state.interpretation
+        points = result.direct + result.interpretation
+        if result.clarify:
+            st.markdown("**More information needed**")
+        elif points:
+            st.markdown("**Partial answer**" if result.partial else "**Answer with cited evidence**")
+        if points or result.clarify:
+            with st.container(key="answer_card"):
+                for title, group in (("Direct answer", result.direct), ("Regulatory interpretation", result.interpretation)):
+                    if group:
+                        st.subheader(title)
+                        for point in group:
+                            cited.update(point.sources)
+                            links = " ".join(f'<a href="#source-{ref}">{ref}</a>' for ref in point.sources)
+                            st.html(f'<div class="qa-answer">{escape(point.text)} {links}</div>')
+                if result.clarify:
+                    st.html('<div class="qa-gap"><strong>What to clarify</strong>' +
+                            "".join(f"<p>{escape(t)}</p>" for t in result.clarify if "](" not in t or t not in (draft.missing_information if draft else [])) + "</div>")
+                    for item in result.clarify:
+                        if "](" in item and draft and item in draft.missing_information:
+                            st.markdown(item)
+                if points and not result.notice:
+                    st.caption("Generated with OpenCode Go · DeepSeek V4.1 Flash · Verify the original text.")
+        if result.notice:
+            st.info(result.notice)
+        if draft and draft.message:
+            st.info(draft.message)
+    elif draft:
         if draft.message:
             st.info(draft.message)
-        for missing in draft.missing_information:
-            st.warning(missing)
-        if draft.claims:
-            st.subheader("Selected excerpts")
-            for claim in draft.claims:
-                st.caption(", ".join(claim.evidence_ids))
-                st.text(claim.text)
-    elif hits:
-        st.info("These are ranked matches. Check the source text before drawing any conclusion.")
-    else:
-        st.info("No provisions matched this request.")
+        for gap in draft.missing_information:
+            st.warning(gap)
     if hits:
-        st.subheader("Source text")
-        for i, hit in enumerate(hits, 1):
-            c = hit.clause
-            st.html(f'<div id="source-S{i}"></div>')
-            with st.expander(f"S{i}   {c.act_id} / {c.clause_id} — {c.title}", expanded=i == 1 or any(f"S{i}" in ids for _, ids in sentences)):
+        st.subheader(f"Supporting evidence · {len(cited)}" if cited else f"Retrieved sources · {len(hits)}")
+        ordered = sorted(enumerate(hits, 1), key=lambda row: f"S{row[0]}" not in cited)
+        for pos, (i, hit) in enumerate(ordered):
+            if cited and pos == len(cited):
+                st.markdown("**Other retrieved sources**")
+            ref, c = f"S{i}", hit.clause
+            st.html(f'<div id="source-{ref}" style="scroll-margin-top:5rem"></div>')
+            with st.expander(f"{ref}   {c.act_id} / {c.clause_id} — {c.title}", expanded=pos == 0):
+                if c.version_date or c.version:
+                    st.caption(f"Version · {c.version_date or c.version}")
+                if draft:
+                    for claim in draft.claims:
+                        if ref in claim.evidence_ids:
+                            st.text(claim.text)
+                    if draft.claims:
+                        st.caption("Full provision")
                 st.text(c.text)
                 if c.source_url:
                     st.link_button("Open official source", str(c.source_url))
-
-with st.expander("Example questions", expanded="result" not in st.session_state):
-    for line in (ROOT / "eval/questions.jsonl").read_text(encoding="utf-8-sig").splitlines():
-        case = json.loads(line)
-        st.button(case["question"], key=case["id"], on_click=choose, args=(case["question"],), width="stretch")
+    elif not draft:
+        st.info("No matching provision was found.")
 st.divider()
-st.caption("Research demonstration only. The local standards collection is excluded. "
-           "Verify applicability and the current legal text separately.")
+st.caption("Research demonstration · Public regulatory texts only. Check the applicable version and product facts.")
 st.link_button("Project and report", "https://github.com/karaktao/eu-mobile-robot-rag")

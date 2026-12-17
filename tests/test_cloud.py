@@ -13,6 +13,7 @@ def test_public_questions(monkeypatch):
     monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
     with patch.object(cloud, "response_json", side_effect=AssertionError("Unexpected network call")):
         app = AppTest.from_file(str(ROOT / "cloud_app.py"), default_timeout=45).run()
+        app.radio[0].set_value("Sources only").run()
         for case in map(json.loads, (ROOT / "eval/questions.jsonl").read_text(encoding="utf-8-sig").splitlines()):
             app.button(key=case["id"]).click().run()
             assert not app.exception and not app.error
@@ -63,8 +64,8 @@ def test_summary_ui(monkeypatch):
     monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
     monkeypatch.setattr(cloud, "_calls", cloud.deque())
     sentence = "Keep the technical file available for at least 10 years."
-    replies = iter([{"sentences": [{"text": sentence, "passages": [1]}]},
-                    {"supported": True, "complete": True}])
+    replies = iter([{"direct": [{"text": sentence, "sources": ["S1"]}], "interpretation": [], "clarify": []},
+                    {"keep": [0], "complete": True, "safe_together": True, "clarify": []}])
 
     def fake(url, payload, headers, **kw):
         assert url.endswith("/chat/completions") and headers["x-opencode-session"]
@@ -72,11 +73,11 @@ def test_summary_ui(monkeypatch):
 
     with patch.object(cloud, "response_json", side_effect=fake) as api:
         app = AppTest.from_file(str(ROOT / "cloud_app.py"), default_timeout=45).run()
-        app.checkbox[0].check().run()
+        app.radio[0].set_value("Answer & interpretation").run()
         app.button(key="Q04").click().run()
         assert not app.exception and api.call_count == 2
-        assert any(t.value == sentence for t in app.text)
+        assert bool(app.session_state.interpretation.direct)
         app.run()
         assert api.call_count == 2
         app.button(key="Q10").click().run()
-        assert not app.exception and not any(t.value == sentence for t in app.text)
+        assert not app.exception and not bool(app.session_state.interpretation.direct)

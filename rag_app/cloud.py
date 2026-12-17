@@ -92,7 +92,7 @@ def search(question, enabled=False):
     return answer.draft, [e.hit for e in answer.evidence], "OpenCode Go" if selector.used else "Rules"
 
 
-def chat(messages, schema):
+def chat(messages, schema, *, session_id):
     """One bounded call per writing or checking pass. Only public passages reach this adapter."""
     key = os.getenv("OPENCODE_API_KEY")
     if not key:
@@ -101,7 +101,8 @@ def chat(messages, schema):
     data = response_json(
         "https://opencode.ai/inference/go/openai/v1/chat/completions",
         {"model": "deepseek-v4.1-flash", "messages": messages, "max_tokens": 2400,
-         "reasoning_effort": "low"},
-        {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0"}, timeout=55,
+         "reasoning_effort": "low", "response_format": {"type": "json_object"}},
+        {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0",
+         "x-opencode-session": session_id}, timeout=55,
     )
     return get_content(data, "choices", 0, "message", "content")

@@ -1,6 +1,8 @@
 """Streamlit Community Cloud entry point. Public sources only."""
 import json
 import os
+from functools import partial
+from uuid import uuid4
 
 import streamlit as st
 
@@ -42,14 +44,16 @@ if submitted or example:
         if summarize and eligible(draft):
             with st.spinner("Writing and checking the answer against the excerpts…"):
                 clauses = {f"S{i}": hit.clause for i, hit in enumerate(hits, 1)}
-                st.session_state.summary = synthesize(question, draft, clauses, chat)
+                session = st.session_state.setdefault("generation_session", str(uuid4()))
+                generate = partial(chat, session_id=session)
+                st.session_state.summary = synthesize(question, draft, clauses, generate)
         st.session_state.result = (question, draft, hits, mode)
     except ValueError as exc:
         st.warning(str(exc))
 
 if "result" in st.session_state:
     query, draft, hits, mode = st.session_state.result
-    st.caption(f"{mode} · {len(hits)} retrieved sources")
+    st.caption(f"Passage selection · {mode} · {len(hits)} retrieved sources")
     st.text(query)
     sentences, notice = st.session_state.get("summary", ([], ""))
     if sentences:
@@ -58,7 +62,8 @@ if "result" in st.session_state:
             for sentence, refs in sentences:
                 st.text(sentence)
                 st.markdown(" · ".join(f"[{ref}](#source-{ref})" for ref in refs))
-            st.caption("Summary · Check the original wording and conditions below.")
+            if not notice:
+                st.caption("Generated with OpenCode Go · DeepSeek V4.1 Flash · Check the original excerpts.")
     if notice:
         st.info(notice)
     if draft:

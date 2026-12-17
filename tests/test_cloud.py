@@ -67,7 +67,7 @@ def test_summary_ui(monkeypatch):
                     {"supported": True, "complete": True}])
 
     def fake(url, payload, headers, **kw):
-        assert url.endswith("/chat/completions")
+        assert url.endswith("/chat/completions") and headers["x-opencode-session"]
         return {"choices": [{"message": {"content": json.dumps(next(replies))}}]}
 
     with patch.object(cloud, "response_json", side_effect=fake) as api:

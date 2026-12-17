@@ -4,16 +4,19 @@ import os
 
 import streamlit as st
 
-from rag_app.cloud import search
+from rag_app.cloud import chat, search
+from rag_app.grounded import eligible, synthesize
 from rag_app.config import ROOT
 
 st.set_page_config(page_title="EU Mobile Robot Regulations", layout="wide")
 st.title("EU Mobile Robot Regulations")
 st.caption("English search  ·  75 provisions  ·  Machinery, EMC and low voltage  ·  30 May 2026")
 enabled = False
+summarize = False
 if os.getenv("OPENCODE_API_KEY"):
-    enabled = st.checkbox("Use OpenCode Go for passage selection", value=False)
-    st.caption("When enabled, the question and candidate legal passages may be sent to OpenCode. "
+    summarize = st.checkbox("Generate an evidence-grounded answer", value=False)
+    enabled = summarize or st.checkbox("Use OpenCode Go for passage selection only", value=False)
+    st.caption("When enabled, OpenCode Go may process your question and public excerpts for selection, writing and review. "
                "Do not enter confidential information.")
 else:
     st.caption("Source lookup and rule-based excerpts. No external model is active.")
@@ -26,15 +29,20 @@ def choose(q):
 
 with st.form("search"):
     col, action = st.columns([5, 1], vertical_alignment="bottom")
-    question = col.text_input("Search by provision or ask a question in English", key="query",
-                              max_chars=800, placeholder="How long must the technical file be available?")
-    submitted = action.form_submit_button("Search", type="primary", width="stretch")
+    question = col.text_area("Search by provision or ask a question in English", key="query",
+                              height=100, max_chars=800, placeholder="How long must the technical file be available?")
+    submitted = action.form_submit_button("Ask" if summarize else "Search", type="primary", width="stretch")
 example = st.session_state.pop("run_example", False)
 if submitted or example:
     st.session_state.pop("result", None)
+    st.session_state.summary = ([], "")
     try:
         with st.spinner("Checking the selected provisions…"):
             draft, hits, mode = search(question, enabled)
+        if summarize and eligible(draft):
+            with st.spinner("Writing and checking the answer against the excerpts…"):
+                clauses = {f"S{i}": hit.clause for i, hit in enumerate(hits, 1)}
+                st.session_state.summary = synthesize(question, draft, clauses, chat)
         st.session_state.result = (question, draft, hits, mode)
     except ValueError as exc:
         st.warning(str(exc))
@@ -43,6 +51,16 @@ if "result" in st.session_state:
     query, draft, hits, mode = st.session_state.result
     st.caption(f"{mode} · {len(hits)} retrieved sources")
     st.text(query)
+    sentences, notice = st.session_state.get("summary", ([], ""))
+    if sentences:
+        with st.container(border=True):
+            st.subheader("Evidence-grounded answer")
+            for sentence, refs in sentences:
+                st.text(sentence)
+                st.markdown(" · ".join(f"[{ref}](#source-{ref})" for ref in refs))
+            st.caption("AI summary · Check the original wording and conditions below.")
+    if notice:
+        st.info(notice)
     if draft:
         if draft.message:
             st.info(draft.message)
@@ -61,7 +79,8 @@ if "result" in st.session_state:
         st.subheader("Source text")
         for i, hit in enumerate(hits, 1):
             c = hit.clause
-            with st.expander(f"S{i}   {c.act_id} / {c.clause_id} — {c.title}", expanded=i == 1):
+            st.html(f'<div id="source-S{i}"></div>')
+            with st.expander(f"S{i}   {c.act_id} / {c.clause_id} — {c.title}", expanded=i == 1 or any(f"S{i}" in ids for _, ids in sentences)):
                 st.text(c.text)
                 if c.source_url:
                     st.link_button("Open official source", str(c.source_url))

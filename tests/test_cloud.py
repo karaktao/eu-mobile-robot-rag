@@ -57,3 +57,26 @@ def test_jev_probabilities_and_compound_query(monkeypatch):
     with patch.object(cloud, "response_json", return_value={"answers": {"p0": {"noul": 1.1}}}):
         with pytest.raises(GenerationError):
             cloud.Selector(True).generate([{"content": "test"}], ["A"])
+
+
+def test_summary_ui(monkeypatch):
+    monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
+    monkeypatch.setattr(cloud, "_calls", cloud.deque())
+    sentence = "Keep the technical file available for at least 10 years."
+    replies = iter([{"sentences": [{"text": sentence, "passages": [1]}]},
+                    {"supported": True, "complete": True}])
+
+    def fake(url, payload, headers, **kw):
+        assert url.endswith("/chat/completions")
+        return {"choices": [{"message": {"content": json.dumps(next(replies))}}]}
+
+    with patch.object(cloud, "response_json", side_effect=fake) as api:
+        app = AppTest.from_file(str(ROOT / "cloud_app.py"), default_timeout=45).run()
+        app.checkbox[0].check().run()
+        app.button(key="Q04").click().run()
+        assert not app.exception and api.call_count == 2
+        assert any(t.value == sentence for t in app.text)
+        app.run()
+        assert api.call_count == 2
+        app.button(key="Q10").click().run()
+        assert not app.exception and not any(t.value == sentence for t in app.text)

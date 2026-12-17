@@ -6,7 +6,7 @@ from threading import Lock
 from time import monotonic
 
 from .config import Settings
-from .providers import response_json
+from .providers import response_json, get_content
 from .schemas import GenerationError, PassageSelection
 from .service import AnswerService, select_evidence
 
@@ -90,3 +90,19 @@ def search(question, enabled=False):
             reason = "HTTP " + code.group(1)
         return None, hits, f"Selection unavailable ({reason}) · source lookup"
     return answer.draft, [e.hit for e in answer.evidence], "OpenCode Go" if selector.used else "Rules"
+
+
+def chat(messages, schema):
+    """One bounded call per writing or checking pass. Only public passages reach this adapter."""
+    key = os.getenv("OPENCODE_API_KEY")
+    if not key:
+        raise GenerationError("Generation unavailable.")
+    reserve_call()
+    data = response_json(
+        "https://opencode.ai/inference/go/openai/v1/chat/completions",
+        {"model": "deepseek-v4.1-flash", "messages": messages, "max_tokens": 1200,
+         "temperature": 0, "thinking": {"type": "disabled"},
+         "response_format": {"type": "json_object"}},
+        {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0"}, timeout=35,
+    )
+    return get_content(data, "choices", 0, "message", "content")

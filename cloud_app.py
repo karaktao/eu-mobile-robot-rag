@@ -1,6 +1,6 @@
 """Public English Q&A, shared by Streamlit Community Cloud and the local launcher."""
 import json
-from functools import partial
+from time import perf_counter
 from html import escape
 from uuid import uuid4
 
@@ -9,6 +9,7 @@ import streamlit as st
 from rag_app.cloud import chat, search
 from rag_app.config import ROOT
 from rag_app.interpretation import interpret
+from rag_app.schemas import GenerationError
 
 MARKET = "What standards must be met before robots can be put into the European market?"
 ANSWER = "Answer & interpretation"
@@ -81,20 +82,63 @@ if "result" in state:
     cited = set()
     if mode == ANSWER:
         if "interpretation" not in state:
-            with st.spinner("Writing and checking the answer against the sources…"):
-                call = partial(chat, session_id=state.setdefault("session", str(uuid4())))
-                state.interpretation = interpret(query, draft, hits, call)
+            cache = state.setdefault("reviewed", {})
+            fingerprint = (query, tuple((h.clause.key, h.clause.text) for h in hits))
+            if fingerprint in cache:
+                state.interpretation = cache[fingerprint]
+            else:
+                initial = interpret(query, draft, hits, None)
+                preview = st.empty()
+                with preview.container():
+                    if initial.direct:
+                        st.caption(initial.notice)
+                        for point in initial.direct + initial.interpretation:
+                            st.text(point.text + "  [" + ", ".join(point.sources) + "]")
+                        for gap in initial.clarify:
+                            st.warning(gap)
+                    elif hits:
+                        st.caption("Retrieved provisions · Answer pending")
+                        for i, hit in enumerate(hits, 1):
+                            c = hit.clause
+                            with st.expander(f"S{i} · {c.act_id} / {c.clause_id}"):
+                                st.text(c.text)
+                started = perf_counter()
+                with st.spinner("Writing and checking the answer against the sources…"):
+                    def call(messages, schema):
+                        if perf_counter() < state.get("retry_auth_after", 0):
+                            raise GenerationError("HTTP 401")
+                        try:
+                            return chat(messages, schema, session_id=state.setdefault("session", str(uuid4())))
+                        except GenerationError as error:
+                            if "HTTP 401" in str(error):
+                                state.retry_auth_after = perf_counter() + 60
+                            raise
+
+                    result = interpret(query, draft, hits, call)
+                preview.empty()
+                state.interpretation = initial if initial.direct and (
+                    not result.direct or (not result.interpretation and result.partial and initial.interpretation)
+                ) else result
+                if state.interpretation is initial:
+                    initial.notice += result.notice or "The model could not confirm a complete answer."
+                if result.direct and not result.notice and state.interpretation is result:
+                    if len(cache) >= 10:
+                        cache.pop(next(iter(cache)))
+                    cache[fingerprint] = result
+                if hits:
+                    st.caption(f"Answer processing · {perf_counter() - started:.1f} s")
         result = state.interpretation
         points = result.direct + result.interpretation
         if result.clarify:
             st.markdown("**More information needed**")
         elif points:
-            st.markdown("**Partial answer**" if result.partial else "**Answer with cited evidence**")
+            st.markdown("**Provision summary**" if result.notice else
+                        "**Partial answer**" if result.partial else "**Answer with cited evidence**")
         if points or result.clarify:
             with st.container(key="answer_card"):
                 for title, group in (("Direct answer", result.direct), ("Regulatory interpretation", result.interpretation)):
                     if group:
-                        st.subheader(title)
+                        st.subheader("Selected excerpts" if result.notice.startswith("Quoted") else title)
                         for point in group:
                             cited.update(point.sources)
                             links = " ".join(f'<a href="#source-{ref}">{ref}</a>' for ref in point.sources)

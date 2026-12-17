@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, StrictBool, StrictInt
 
 from .grounded import numbers, retention_summary
 from .schemas import GenerationError
+from .provision_notes import notes
 
 
 class Point(BaseModel):
@@ -63,6 +64,14 @@ def fallback(question, draft, sources, result):
         for text, refs in retention_summary(question, draft):
             if set(refs) <= sources.keys():
                 result.direct.append(Point(text=text, sources=refs))
+    if result.direct:
+        result.interpretation.append(Point(text="The period is a minimum. For a production series, the final unit "
+                                          "sets the starting date for the series.", sources=result.direct[0].sources))
+    else:
+        for section, text, refs in notes(question, sources):
+            getattr(result, section).append(Point(text=text, sources=refs))
+        if result.direct:
+            result.partial = True
     if (not result.direct and not draft and re.search(r"\bstandards?\b", question, re.I)
             and re.search(r"\bmarket\b", question, re.I)):
         by_hash = {hashlib.sha256(v["text"].encode()).hexdigest(): ref for ref, v in sources.items()
@@ -83,7 +92,16 @@ def fallback(question, draft, sources, result):
             result.clarify = ["Which robot, intended use, operating environment and market date are involved?",
                               "The public collection has no standards catalogue to confirm specific editions."]
     if result.direct:
-        result.notice = "Rule-based explanation · " + result.notice.replace("Answer unavailable", "Model unavailable")
+        result.notice = "Rule-based explanation · Selected provisions only. " + result.notice.replace("Answer unavailable", "Model unavailable")
+    elif draft and draft.claims and draft.status == "answered":
+        result.direct = [Point(text=c.text, sources=c.evidence_ids) for c in draft.claims
+                         if 4 <= len(c.text) <= 700 and c.evidence_ids and set(c.evidence_ids) <= sources.keys()
+                         and any(c.text in sources[ref]["text"] for ref in c.evidence_ids)]
+        if len(result.direct) != len(draft.claims):
+            result.direct.clear()
+        if result.direct:
+            result.partial = True
+            result.notice = "Quoted excerpts only. " + result.notice
     return result
 
 
@@ -100,17 +118,21 @@ def interpret(question, draft, hits, chat):
         ref = f"S{i}"
         if clause.retrieval_role != "evidence" or clause.source_type != "regulation":
             continue
-        if cited and ref not in cited:
+        if cited and ref not in cited and not (
+                clause.act_id == "2014/35/EU" and clause.clause_id == "Annex II"
+                and "2014/35" in question):
             continue
         if draft and draft.status == "needs_product_info" and clause.act_id != "2014/35/EU":
             continue
         sources[ref] = dict(act=clause.act_id, provision=clause.clause_id, text=clause.text)
     if not sources:
         return result
+    if chat is None:
+        return fallback(question, draft, sources, result)
     payload = dict(question=question, evidence=sources, missing=gaps)
     if len(json.dumps(payload)) > 32000:
         result.notice = "Too much source text to review together. Ask about one provision at a time."
-        return result
+        return fallback(question, draft, sources, result)
 
     def request(prompt, schema):
         contract = json.dumps(schema.model_json_schema(), separators=(",", ":"))
@@ -120,6 +142,7 @@ def interpret(question, draft, hits, chat):
         fenced = re.fullmatch(r"```(?:json)?\s*(\{.*\})\s*```", raw, re.I | re.S)
         return schema.model_validate_json(fenced[1] if fenced else raw, strict=True)
 
+    stage = "draft"
     try:
         proposal = request(WRITE, Proposal)
         candidates = []
@@ -139,15 +162,19 @@ def interpret(question, draft, hits, chat):
                     rejected = True
                     continue
                 candidates.append((section, point))
-        if not candidates:
+        if not any(k == "direct" for k, _ in candidates):
             result.notice = "No supported answer was identified. Check the sources below."
             return fallback(question, draft, sources, result)
         payload["points"] = [dict(index=i, section=k, **p.model_dump()) for i,(k,p) in enumerate(candidates)]
         payload["questions"] = dict(enumerate(proposal.clarify))
+        stage = "review"
         review = request(CHECK, Review)
         if not review.safe_together or not review.keep or not set(review.keep) <= set(range(len(candidates))):
             result.notice = "The answer could not be verified. Review the original sources below."
             return result
+        if not any(candidates[i][0] == "direct" for i in review.keep):
+            result.notice = "No direct answer passed review."
+            return fallback(question, draft, sources, result)
         for i, (section, point) in enumerate(candidates):
             if i in review.keep:
                 getattr(result, section).append(point)
@@ -163,6 +190,6 @@ def interpret(question, draft, hits, chat):
         result.notice = f"Answer unavailable ({reason}). You can still inspect the sources."
         return fallback(question, draft, sources, result)
     except ValueError:
-        result.notice = "The model response could not be validated. Review the sources below."
+        result.notice = f"The model {stage} could not be validated. Review the sources below."
         return fallback(question, draft, sources, result)
     return result

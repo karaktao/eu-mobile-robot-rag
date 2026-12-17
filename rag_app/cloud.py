@@ -15,12 +15,12 @@ _calls = deque()
 _lock = Lock()
 
 
-def reserve_call():
+def reserve_call(*, remaining=1):
     with _lock:
         now = monotonic()
         while _calls and now - _calls[0] >= 86400:
             _calls.popleft()
-        if len(_calls) >= 30 or (len(_calls) >= 3 and now - _calls[-3] < 60):
+        if len(_calls) + remaining > 30 or sum(now - t < 60 for t in _calls) + remaining > 3:
             raise GenerationError("Demo limit reached.")
         _calls.append(now)
 
@@ -97,12 +97,13 @@ def chat(messages, schema, *, session_id):
     key = os.getenv("OPENCODE_API_KEY")
     if not key:
         raise GenerationError("Generation unavailable.")
-    reserve_call()
+    # Skip the draft if the budget cannot also accommodate review.
+    reserve_call(remaining=2 if getattr(schema, "__name__", "") == "Proposal" else 1)
     data = response_json(
         "https://opencode.ai/inference/go/openai/v1/chat/completions",
-        {"model": "deepseek-v4.1-flash", "messages": messages, "max_tokens": 2400,
+        {"model": "deepseek-v4.1-flash", "messages": messages, "max_tokens": 1600,
          "reasoning_effort": "low", "response_format": {"type": "json_object"}},
         {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0",
-         "x-opencode-session": session_id}, timeout=55,
+         "x-opencode-session": session_id}, timeout=20,
     )
     return get_content(data, "choices", 0, "message", "content")

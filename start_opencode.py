@@ -6,7 +6,7 @@ import sys
 
 
 def configure():
-    if not os.environ.get("OPENCODE_API_KEY"):
+    if not os.environ.get("OPENCODE_API_KEY") and not Path(".streamlit/secrets.toml").is_file():
         path = Path.home() / ".local/share/opencode/auth.json"
         try:
             entry = json.loads(path.read_text("utf-8-sig")).get("opencode-go", {})
@@ -20,7 +20,6 @@ if __name__ == "__main__":
     from streamlit.web import cli
 
     configure()
-    os.environ["RAG_LOOPBACK_UI"] = "1"
     sys.argv = ["streamlit", "run", str(Path(__file__).with_name("cloud_app.py")),
                 "--server.address=127.0.0.1", "--server.headless=true", *sys.argv[1:]]
     sys.exit(cli.main())

@@ -32,7 +32,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe start_opencode.py
 ```
 
-The shared interface uses the same 75 provisions as the hosted demo. Supply a valid Go key in **Local OpenCode Go settings** for the session, or use OPENCODE_API_KEY or the OpenCode CLI's opencode-go API credential. After changing a key, resubmit the question. Never commit keys.
+The shared interface uses the same 75 provisions as the hosted demo. The server reads OPENCODE_API_KEY from Streamlit secrets or the environment. Without a project secrets file or environment key, the local launcher uses the OpenCode CLI's opencode-go API credential. Restart after changing credentials. Never commit keys.
 
 ## Reproduce the local research application
 

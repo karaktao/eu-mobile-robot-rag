@@ -98,3 +98,22 @@ def test_local_key_and_result_switch(monkeypatch):
         app.radio[0].set_value("Answer & interpretation").run()
         assert any(h.value == "Direct answer" for h in app.subheader)
         assert api.call_count == 1
+
+
+def test_public_answers_without_provider(monkeypatch):
+    monkeypatch.delenv("OPENCODE_API_KEY", raising=False)
+    app = AppTest.from_file(str(ROOT / "cloud_app.py"), default_timeout=45).run()
+    cases = (ROOT / "eval/questions.jsonl").read_text(encoding="utf-8-sig").splitlines()
+    for row in map(json.loads, cases):
+        app.button(key=row["id"]).click().run()
+        assert not app.exception
+        result = app.session_state.interpretation
+        _, _, hits, _ = app.session_state.result
+        if row["expected_status"] == "insufficient_evidence":
+            assert result.clarify and not result.direct
+            continue
+        assert result.direct and result.interpretation and "Rule-based" in result.notice
+        keys = {hits[int(ref[1:])-1].clause.key for point in result.direct + result.interpretation
+                for ref in point.sources}
+        assert set(row["required_clause_keys"]) <= keys
+        assert bool(result.clarify) == (row["expected_status"] == "needs_product_info")

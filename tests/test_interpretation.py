@@ -69,3 +69,19 @@ def test_invalid_model_output_never_becomes_a_model_answer():
         result = interpret(QUESTION, draft, hits, Mock(return_value=output))
         assert result.direct and "Rule-based" in result.notice
         assert not interpret(QUESTION, draft, hits[:1], Mock(return_value=output)).direct
+
+
+def test_rephrased_and_out_of_scope_questions():
+    for q, term in [
+        ("Who must act under Article 5 before machinery enters the market?", "manufacturer"),
+        ("How should a risk assessment account for reasonably foreseeable misuse?", "misuse"),
+        ("What are the rated voltage ranges for 2014/35/EU Article 1?", "1,500"),
+    ]:
+        d, h, _ = search(q)
+        result = interpret(q, d, h, None)
+        assert any(term in p.text.lower() for p in result.direct), q
+    d, h, _ = search(QUESTION)
+    result = interpret("What is my robot's approval number?", None, h, None)
+    assert not result.direct
+    result = interpret("Who must act before placing partly completed machinery on the market?", None, h, None)
+    assert not result.direct

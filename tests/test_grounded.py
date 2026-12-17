@@ -41,3 +41,26 @@ def test_supported():
 def test_withhold(kwargs):
     rows, notice = run(**kwargs)
     assert not rows and "private" not in notice
+
+
+def test_retention_fallback_uses_the_complete_source():
+    from rag_app.config import ROOT
+    from rag_app.schemas import Clause
+
+    rows = (ROOT / "report/evidence/core-2976d92.jsonl").read_text(encoding="utf8").splitlines()
+    sample = next(x for x in map(json.loads, rows) if x["id"] == "Q04")
+    draft = Draft.model_validate(sample["answer"])
+    clauses = {k: Clause.model_validate(v) for k, v in sample["evidence"].items()}
+
+    def unavailable(*args):
+        raise GenerationError("private service details")
+
+    answer, notice = synthesize(sample["question"], draft, clauses, unavailable)
+    assert "Rule-based" in notice and "private" not in notice
+    assert answer[0][1] == ["S1"] and "last unit" in answer[0][0]
+    draft.claims[0].text = draft.claims[0].text.split("or, in the case")[0]
+    assert not synthesize(sample["question"], draft, clauses, unavailable)[0]
+
+
+def test_no_automatic_summary_on_missing_selection():
+    assert synthesize("Why?", None, {}, None) == ([], "")

@@ -4,15 +4,17 @@ A local retrieval-augmented generation (RAG) prototype for English questions abo
 
 The prototype supports regulatory research and demonstration. Its corpus and applicability checks cover selected scenarios. Review the cited provision and the product facts before using a result to make a compliance decision.
 
+Select **Generate an evidence-grounded answer** before asking a question to enable cited English summaries. See [instructions and evaluation](eval/answers.md).
+
 ## Semester project
 
-[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) · [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/e053c2beb58212756d8c2a366906a2550afc8b36)
+[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) · [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/40db21e215c5e40577ec84715e9cacf00f073663)
 
-Choose a sample question to inspect the cited source text. The demonstration searches the 75 Extended provisions. OpenCode Go passage selection is optional when available. The experiments in the report used the local application described below.
+Choose a sample question to inspect the cited source text. The demonstration searches the 75 Extended provisions. The main experiments in Chapter 5 used the local application with synthesis off.
 
 Read the [PDF report](report/semester-project-report.pdf), [editable report](report/semester-project-report.docx) or [English Markdown](report/semester-project-report-en.md). The implementation evaluated on 15 December 2026 is [2976d92](https://github.com/karaktao/rag/tree/2976d924c11c57667c288693b3ec9c7cb1e883a8).
 
-This repository is a standalone snapshot. The application, retrieval modules, public indexes and tests match the evaluated source commit. The historical exploratory dataset here contains its 26 English cases. The public demo runs on 75 provisions in Extended. The [ten-case recheck](report/evidence/core-2976d92.jsonl) includes answers and source links. The [English evaluation CSV](report/evidence/english-evaluation-2976d92.csv) contains 350 measurements of 200 questions on the separate Full index. The revised system retrieved every target in the first five results for 128/130 development and 39/45 held-out questions with targets. These counts measure retrieval coverage. Sections 5.5 and 5.6 discuss answer omissions and off-topic responses.
+The retrieval modules and public indexes retain the evaluated baseline. Appendix D describes the optional generation step. The historical exploratory dataset here contains its 26 English cases. The public demo runs on 75 provisions in Extended. The [ten-case recheck](report/evidence/core-2976d92.jsonl) includes answers and source links. The [English evaluation CSV](report/evidence/english-evaluation-2976d92.csv) contains 350 measurements of 200 questions on the separate Full index. The revised system retrieved every target in the first five results for 128/130 development and 39/45 held-out questions with targets. These counts measure retrieval coverage. Sections 5.5 and 5.6 discuss answer omissions and off-topic responses.
 
 See [cloud deployment](CLOUD.md) for the hosted version. The following instructions apply to the main branch.
 

@@ -4,11 +4,11 @@ A local retrieval-augmented generation (RAG) prototype for English questions abo
 
 The prototype supports regulatory research and demonstration. Its corpus and applicability checks cover selected scenarios. Review the cited provision and the product facts before using a result to make a compliance decision.
 
-Select **Generate an evidence-grounded answer** before asking a question to enable cited English summaries. See [instructions and evaluation](eval/answers.md).
+The shared interface opens in **Answer & interpretation** mode. OpenCode Go receives your English question and public evidence for writing and review. Select **Sources only** before asking to avoid external inference. See [instructions and evaluation](eval/answers.md).
 
 ## Semester project
 
-[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) · [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/40db21e215c5e40577ec84715e9cacf00f073663)
+[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) · [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/codex/streamlit-demo)
 
 Choose a sample question to inspect the cited source text. The demonstration searches the 75 Extended provisions. The main experiments in Chapter 5 used the local application with synthesis off.
 
@@ -16,9 +16,11 @@ Read the [PDF report](report/semester-project-report.pdf), [editable report](rep
 
 The retrieval modules and public indexes retain the evaluated baseline. Appendix D describes the optional generation step. The historical exploratory dataset here contains its 26 English cases. The public demo runs on 75 provisions in Extended. The [ten-case recheck](report/evidence/core-2976d92.jsonl) includes answers and source links. The [English evaluation CSV](report/evidence/english-evaluation-2976d92.csv) contains 350 measurements of 200 questions on the separate Full index. The revised system retrieved every target in the first five results for 128/130 development and 39/45 held-out questions with targets. These counts measure retrieval coverage. Sections 5.5 and 5.6 discuss answer omissions and off-topic responses.
 
+See [cloud deployment](https://github.com/karaktao/eu-mobile-robot-rag/blob/codex/streamlit-demo/CLOUD.md) for the hosted version.
+
 ## Quick start on Windows
 
-Use PowerShell, Git, Python 3.13, and [Ollama](https://ollama.com/). The verified environment uses Python 3.13.14 and the versions in [requirements-lock.txt](requirements-lock.txt).
+Use PowerShell, Git, and Python 3.13. The verified environment uses Python 3.13.14 and the versions in [requirements-lock.txt](requirements-lock.txt).
 
 ```powershell
 git clone --config core.autocrlf=false https://github.com/karaktao/eu-mobile-robot-rag.git
@@ -27,6 +29,16 @@ Set-Location eu-mobile-robot-rag
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 
+.\.venv\Scripts\python.exe start_opencode.py
+```
+
+The shared interface uses the same 75 provisions as the hosted demo. Supply a valid Go key in **Local OpenCode Go settings** for the session, or use OPENCODE_API_KEY or the OpenCode CLI's opencode-go API credential. After changing a key, resubmit the question. Never commit keys.
+
+## Reproduce the local research application
+
+For the original experiments, install [Ollama](https://ollama.com/) and run these commands separately.
+
+```powershell
 ollama pull qwen3:4b
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.headless true
 ```

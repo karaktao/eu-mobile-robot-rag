@@ -358,7 +358,7 @@ with st.container(key="workspace"):
                         quotes = tuple(c.text for c in answer.draft.claims if ref in c.evidence_ids)
                         st.button(f"[{references[ref][0]}] {by_ref[ref].clause.clause_id}",
                                   key=f"summary_{i}_{ref}", on_click=activate_source, args=(ref, quotes))
-                st.caption("AI summary · Check the original wording and conditions below.")
+                st.caption("Summary · Check the original wording and conditions below.")
             if notice:
                 st.info(notice)
             display_result(answer, references, previous if previous != question else None)

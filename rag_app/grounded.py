@@ -42,8 +42,8 @@ def local_chat(messages, schema, model):
     data = response_json("http://127.0.0.1:11434/api/chat",
                          {"model": model, "messages": messages, "format": schema.model_json_schema(),
                           "stream": False, "think": False,
-                          "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 420}},
-                         local=True, timeout=90)
+                          "options": {"temperature": 0, "num_thread": 3, "num_ctx": 6144, "num_predict": 420}},
+                         local=True, timeout=240)
     return get_content(data, "message", "content")
 
 
@@ -53,6 +53,24 @@ def eligible(draft):
 
 def numbers(text):
     return set(re.findall(r"\d+(?:[.,]\d+)*", text))
+
+
+def retention_summary(question, draft):
+    """Controlled wording for a duration clause, tied to the full sentence including its exception."""
+    if len(draft.claims) != 1 or not re.search(r"how long|how many years|retention period", question, re.I):
+        return []
+    claim = draft.claims[0]
+    match = re.fullmatch(
+        r"(?:2\. )?The technical file referred to in point 1 must be made available to the competent "
+        r"authorities of the Member States for at least (\d+) years following the date of manufacture "
+        r"of the machinery or, in the case of series manufacture, of the last unit produced\.",
+        " ".join(claim.text.split()),
+    )
+    if not match:
+        return []
+    return [(f"The technical file must remain available to Member States’ competent authorities for at "
+             f"least {match[1]} years after manufacture. For series production, count from the manufacture "
+             "of the last unit.", claim.evidence_ids)]
 
 
 def synthesize(question, draft, clauses, chat):
@@ -100,7 +118,12 @@ def synthesize(question, draft, clauses, chat):
         return [], fallback
     except GenerationError as exc:
         reason = str(exc)
-        if re.fullmatch(r"Model service returned HTTP [0-9]{3}\\.|Demo limit reached\\.", reason):
+        controlled = retention_summary(question, draft)
+        if controlled:
+            code = re.search(r"HTTP [0-9]{3}", reason)
+            issue = code[0] if code else ("limit reached" if "limit" in reason else "service unavailable")
+            return controlled, f"Rule-based summary · Model {issue}. Check the excerpt below."
+        if re.fullmatch(r"Model service returned HTTP [0-9]{3}\.|Demo limit reached\.", reason):
             return [], f"{reason} Showing original evidence only."
         return [], "Generation unavailable. Showing original evidence only."
     except ValueError:

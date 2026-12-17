@@ -58,7 +58,7 @@ if "result" in st.session_state:
             for sentence, refs in sentences:
                 st.text(sentence)
                 st.markdown(" · ".join(f"[{ref}](#source-{ref})" for ref in refs))
-            st.caption("AI summary · Check the original wording and conditions below.")
+            st.caption("Summary · Check the original wording and conditions below.")
     if notice:
         st.info(notice)
     if draft:

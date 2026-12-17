@@ -100,9 +100,8 @@ def chat(messages, schema):
     reserve_call()
     data = response_json(
         "https://opencode.ai/inference/go/openai/v1/chat/completions",
-        {"model": "deepseek-v4.1-flash", "messages": messages, "max_tokens": 1200,
-         "temperature": 0, "thinking": {"type": "disabled"},
-         "response_format": {"type": "json_object"}},
-        {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0"}, timeout=35,
+        {"model": "deepseek-v4.1-flash", "messages": messages, "max_tokens": 2400,
+         "reasoning_effort": "low"},
+        {"Authorization": f"Bearer {key}", "User-Agent": "eu-mobile-robot-rag/1.0"}, timeout=55,
     )
     return get_content(data, "choices", 0, "message", "content")

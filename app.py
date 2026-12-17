@@ -8,6 +8,7 @@ import streamlit as st
 from rag_app.config import ROOT, Settings
 from rag_app.schemas import GenerationError
 from rag_app.service import AnswerService
+from rag_app.grounded import eligible, local_chat, synthesize
 
 LABELS = {
     "answered": "Search results",
@@ -300,6 +301,7 @@ with st.container(key="search_box", width=835):
             )
         with action:
             submitted = st.form_submit_button("Search", type="primary", width="stretch")
+    summarize = st.checkbox("Generate an evidence-grounded answer with local Ollama", value=False)
     ask_example = st.session_state.pop("ask_example", False)
     if submitted or ask_example:
         try:
@@ -312,6 +314,14 @@ with st.container(key="search_box", width=835):
             st.session_state.pop("response", None)
             st.error(str(error))
         else:
+            st.session_state.summary = ([], "")
+            if summarize and eligible(answer.draft):
+                with st.spinner("Writing and checking the answer against the excerpts…"):
+                    model = current.model if current.backend == "ollama" else "qwen3:4b"
+                    st.session_state.summary = synthesize(
+                        question, answer.draft, {e.id: e.clause for e in answer.evidence},
+                        lambda messages, schema: local_chat(messages, schema, model),
+                    )
             st.session_state["response"] = (profile, answer)
             st.session_state["submitted_question"] = question
             st.session_state["source_choice"] = next(
@@ -337,6 +347,20 @@ with st.container(key="workspace"):
             cited_count = len({ref for c in answer.draft.claims for ref in c.evidence_ids})
             st.caption(f"English · {st.session_state.get('retrieval_mode', 'BM25')} · "
                        f"{len(references)} sources · {cited_count} cited")
+            sentences, notice = st.session_state.get("summary", ([], ""))
+            if sentences:
+                st.subheader("Evidence-grounded answer")
+                if previous != question:
+                    st.text(previous)
+                for i, (sentence, refs) in enumerate(sentences):
+                    st.text(sentence)
+                    for ref in refs:
+                        quotes = tuple(c.text for c in answer.draft.claims if ref in c.evidence_ids)
+                        st.button(f"[{references[ref][0]}] {by_ref[ref].clause.clause_id}",
+                                  key=f"summary_{i}_{ref}", on_click=activate_source, args=(ref, quotes))
+                st.caption("Summary · Check the original wording and conditions below.")
+            if notice:
+                st.info(notice)
             display_result(answer, references, previous if previous != question else None)
         display_examples(profile)
     with evidence_column:

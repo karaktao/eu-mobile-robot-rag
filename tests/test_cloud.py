@@ -81,3 +81,20 @@ def test_summary_ui(monkeypatch):
         assert api.call_count == 2
         app.button(key="Q10").click().run()
         assert not app.exception and not bool(app.session_state.interpretation.direct)
+
+
+def test_local_key_and_result_switch(monkeypatch):
+    monkeypatch.setenv("RAG_LOOPBACK_UI", "1")
+    monkeypatch.setenv("OPENCODE_API_KEY", "invalid")
+    monkeypatch.setattr(cloud, "_calls", cloud.deque())
+    with patch.object(cloud, "response_json", side_effect=GenerationError("HTTP 401")) as api:
+        app = AppTest.from_file(str(ROOT / "cloud_app.py"), default_timeout=45).run()
+        app.text_input[0].set_value("session-test").run()
+        app.button(key="market").click().run()
+        assert not app.exception and api.call_args.args[2]["Authorization"] == "Bearer session-test"
+        assert "401" in app.session_state.interpretation.notice
+        app.radio[0].set_value("Sources only").run()
+        assert not any(h.value == "Direct answer" for h in app.subheader)
+        app.radio[0].set_value("Answer & interpretation").run()
+        assert any(h.value == "Direct answer" for h in app.subheader)
+        assert api.call_count == 1

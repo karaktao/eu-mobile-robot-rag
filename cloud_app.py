@@ -27,8 +27,8 @@ border-radius:16px;padding:1.1rem}
 .qa-brand span {margin-left:auto;color:#536980;font-weight:400;font-size:14px}
 .qa-answer{line-height:1.6;font-size:1.08rem;margin-bottom:10px}
 .qa-answer a {text-decoration:none;background:#eaf1fb;padding:2px 6px;border-radius:5px;color:#1d5598;font-size:.85rem}
-.qa-gap {background:#fff7e5;border-left:4px solid #d79720;padding:14px 18px;border-radius:6px}
-.qa-gap strong{color:#86530d}.qa-gap p{margin:6px 0}
+.st-key-clarification {background:#fff7e5;border-left:4px solid #d79720;padding:14px 18px;border-radius:6px}
+.st-key-clarification strong{color:#86530d}.st-key-clarification p{margin:6px 0}
 .st-key-mode [role=radiogroup]{gap:3px;background:#e9eff7;padding:4px;border-radius:10px;width:fit-content}
 .st-key-mode label{margin:0;padding:6px 12px;border-radius:7px;color:#21558f}
 .st-key-mode label>div:first-child{position:absolute;opacity:0}
@@ -90,7 +90,7 @@ if "result" in state:
     if mode == ANSWER:
         if "interpretation" not in state:
             with st.spinner("Writing and checking the answer against the sources…"):
-                call = partial(chat, session_id=state.setdefault("session", str(uuid4())), api_key=key)
+                call = partial(chat, session_id=state.setdefault("session", str(uuid4())), api_key=key.strip() if key else None)
                 state.interpretation = interpret(query, draft, hits, call)
         result = state.interpretation
         points = result.direct + result.interpretation
@@ -108,11 +108,13 @@ if "result" in state:
                             links = " ".join(f'<a href="#source-{ref}">{ref}</a>' for ref in point.sources)
                             st.html(f'<div class="qa-answer">{escape(point.text)} {links}</div>')
                 if result.clarify:
-                    st.html('<div class="qa-gap"><strong>What to clarify</strong>' +
-                            "".join(f"<p>{escape(t)}</p>" for t in result.clarify if "](" not in t or t not in (draft.missing_information if draft else [])) + "</div>")
-                    for item in result.clarify:
-                        if "](" in item and draft and item in draft.missing_information:
-                            st.markdown(item)
+                    with st.container(key="clarification"):
+                        st.markdown("**What to clarify**")
+                        for item in result.clarify:
+                            if draft and item in draft.missing_information:
+                                st.markdown(item)
+                            else:
+                                st.html(f"<p>{escape(item)}</p>")
                 if points and not result.notice:
                     st.caption("Generated with OpenCode Go · DeepSeek V4.1 Flash · Verify the original text.")
         if result.notice:

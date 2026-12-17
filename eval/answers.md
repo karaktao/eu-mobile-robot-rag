@@ -1,8 +1,10 @@
 # Evidence-grounded answers
 
-Select **Generate an evidence-grounded answer** before submitting an English question. The local app uses Ollama. Start with the technical-file retention example and compare the answer with its linked source. A second pass by the same model checks support and completeness. This cannot guarantee correctness. Missing evidence, failed checks or service limits can leave only the excerpts or the original gap notice. The duration rule has a labelled fallback for the complete retention clause.
+Run `python start_opencode.py` or open the [hosted demo](https://eu-mobile-robot-rag.streamlit.app/). **Answer & interpretation** sends the question and selected public provisions to OpenCode Go by default. Avoid confidential data. **Sources only** performs local lookup without model requests.
 
-The [hosted demo](https://eu-mobile-robot-rag.streamlit.app/) uses public material only. Enabling generation sends the question and public evidence to OpenCode Go for passage selection, writing and review. Do not include confidential information. Leave both checkboxes off for lookup without external inference.
+DeepSeek V4.1 Flash drafts an answer and reviews it in a second call. Check the source labels against each original provision. Missing evidence, failed checks or service limits can leave only excerpts or a request for clarification. Selected market-access and retention questions have labelled rule-based fallbacks.
+
+The following experiments and Appendix D cover the earlier synthesis workflow. Run `app.py` with Ollama and enable **Generate an evidence-grounded answer** to inspect that version.
 
 ## Reproduction
 

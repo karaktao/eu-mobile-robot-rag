@@ -39,6 +39,8 @@ class Result:
 
 WRITE = """Write an English answer based only on the supplied public legal texts. JSON only:
 {"direct":[{"text":"...","sources":["S1"]}],"interpretation":[{"text":"...","sources":["S1"]}],"clarify":["Which ...?"]}.
+Return all three arrays. Use 1-2 direct points, 1-3 interpretation points, and at most two
+clarification questions. Keep each point under 350 characters. No markdown or code fences.
 Directly address the question first. Explain how relevant provisions relate, including limits and
 exceptions, in interpretation. One self-contained point per entry. Use the exact S labels, no inline
 citations. Preserve numbers and legal force. Do not infer mandatory standards, editions, approval,
@@ -111,9 +113,12 @@ def interpret(question, draft, hits, chat):
         return result
 
     def request(prompt, schema):
-        messages = [{"role": "system", "content": prompt + BOUNDARY},
+        contract = json.dumps(schema.model_json_schema(), separators=(",", ":"))
+        messages = [{"role": "system", "content": prompt + BOUNDARY + "\nJSON Schema: " + contract},
                     {"role": "user", "content": json.dumps(payload)}]
-        return schema.model_validate_json(chat(messages, schema), strict=True)
+        raw = chat(messages, schema).strip()
+        fenced = re.fullmatch(r"```(?:json)?\s*(\{.*\})\s*```", raw, re.I | re.S)
+        return schema.model_validate_json(fenced[1] if fenced else raw, strict=True)
 
     try:
         proposal = request(WRITE, Proposal)
@@ -136,7 +141,7 @@ def interpret(question, draft, hits, chat):
                 candidates.append((section, point))
         if not candidates:
             result.notice = "No supported answer was identified. Check the sources below."
-            return result
+            return fallback(question, draft, sources, result)
         payload["points"] = [dict(index=i, section=k, **p.model_dump()) for i,(k,p) in enumerate(candidates)]
         payload["questions"] = dict(enumerate(proposal.clarify))
         review = request(CHECK, Review)
@@ -159,4 +164,5 @@ def interpret(question, draft, hits, chat):
         return fallback(question, draft, sources, result)
     except ValueError:
         result.notice = "The model response could not be validated. Review the sources below."
+        return fallback(question, draft, sources, result)
     return result

@@ -61,3 +61,11 @@ def test_unsafe_partial_is_withheld():
                         interpretation=[], clarify=[])),
         json.dumps(dict(keep=[0], complete=False, safe_together=False, clarify=[]))])
     assert not interpret(QUESTION, d, h, call).direct
+
+
+def test_invalid_model_output_never_becomes_a_model_answer():
+    draft, hits, _ = search(QUESTION)
+    for output in ("not JSON", '{"direct": "invented"}'):
+        result = interpret(QUESTION, draft, hits, Mock(return_value=output))
+        assert result.direct and "Rule-based" in result.notice
+        assert not interpret(QUESTION, draft, hits[:1], Mock(return_value=output)).direct

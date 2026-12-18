@@ -20,7 +20,9 @@ def test_market_partial_and_numeric_checks():
             interpretation=[dict(text="Article 7 addresses presumption of conformity.", sources=["S4"]),
                             dict(text="This robot is approved.", sources=["S4"])],
             clarify=["Which operating environment?", "Unverified."])),
-        json.dumps(dict(keep=[0, 1], complete=False, safe_together=True, clarify=[0]))])
+        json.dumps(dict(keep=[0, 1], complete=False, safe_together=True, clarify=[0],
+                        support={"0":{"S1":"relevant essential health and safety requirements"},
+                                 "1":{"S4":"Member States shall regard machinery"}}))])
     result = interpret(QUESTION, draft, hits, call)
     assert result.partial and len(result.direct) == len(result.interpretation) == 1
     assert result.interpretation[0].sources == ["S4"]
@@ -49,7 +51,8 @@ def test_product_gap_is_preserved():
     call = Mock(side_effect=[
         json.dumps(dict(direct=[dict(text="Coverage depends on rated voltage.", sources=["S1", "S2"])],
                         interpretation=[], clarify=[])),
-        json.dumps(dict(keep=[0], complete=False, safe_together=True, clarify=[]))])
+        json.dumps(dict(keep=[0], complete=False, safe_together=True, clarify=[],
+                        support={"0":{"S1":"Electrical equipment for use","S2":"with a voltage rating"}}))])
     result = interpret(question, d, h, call)
     assert result.direct and result.partial and result.clarify == d.missing_information
 
@@ -59,7 +62,7 @@ def test_unsafe_partial_is_withheld():
     call = Mock(side_effect=[
         json.dumps(dict(direct=[dict(text="Any product can be approved.", sources=["S1"])],
                         interpretation=[], clarify=[])),
-        json.dumps(dict(keep=[0], complete=False, safe_together=False, clarify=[]))])
+        json.dumps(dict(keep=[0], complete=False, safe_together=False, clarify=[], support={}))])
     assert not interpret(QUESTION, d, h, call).direct
 
 
@@ -90,3 +93,38 @@ def test_rephrased_and_out_of_scope_questions():
 def test_unattended_machine_synonyms():
     d, h, _ = search("How must an unattended machine alert people if it malfunctions?")
     assert h[0].clause.clause_id == "Annex I 1.7.1.2"
+
+
+def test_quotes_must_match_the_cited_evidence():
+    d, h, _ = search(QUESTION)
+    for spans in ({"S4":"Before placing machinery on the market"},
+                  {"S1":"fictional approval for all robots"}, {}):
+        call = Mock(side_effect=[
+            json.dumps(dict(direct=[dict(text="Any product can be approved.", sources=["S1"])],
+                            interpretation=[], clarify=[])),
+            json.dumps(dict(keep=[0], complete=True, safe_together=True, clarify=[], support={"0":spans}))])
+        r = interpret(QUESTION, d, h, call)
+        assert "citation" in r.notice and "Rule-based" in r.notice
+        assert all("approved" not in p.text for p in r.direct)
+
+
+def test_exclusion_qualifiers_and_legal_locators():
+    from rag_app.answer_checks import references_match, scope_matches
+    ref = [{"act":"2014/35/EU","provision":"Annex II","text":"Electrical parts for goods and passenger lifts"}]
+    assert not scope_matches("Goods and passenger lifts are excluded.", ref)
+    assert scope_matches("Electrical parts for goods and passenger lifts are excluded.", ref)
+    assert not scope_matches("All specialised ship equipment is excluded.", ref)
+    assert not references_match("Article 2 excludes lifts.", ref)
+    assert not references_match("Annex I sets out exclusions.", ref)
+    assert not scope_matches("Each duty has an annex.", ref)
+
+
+def test_incomplete_reviewed_drafts():
+    from rag_app.answer_checks import coverage_gap
+    from rag_app.interpretation import Point
+    for locator, question, answer in [
+        ("Annex I General Principles", "How does risk assessment work?", "Consider intended use and misuse."),
+        ("Annex I 1.5.1", "How are electrical hazards assessed?", "Machinery rules govern conformity."),
+        ("Annex VII A", "How long is retention?", "Keep files for 10 years.")]:
+        assert coverage_gap(question, [Point(text=answer, sources=["S1"])],
+                            {"S1":dict(act="2006/42/EC", provision=locator)})

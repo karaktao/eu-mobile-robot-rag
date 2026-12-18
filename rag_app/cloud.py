@@ -1,5 +1,6 @@
 """Bounded optional passage selection for the public English demo."""
 from collections import deque
+from math import ceil
 import os
 import re
 from threading import Lock
@@ -15,13 +16,24 @@ _calls = deque()
 _lock = Lock()
 
 
+class DemoLimit(GenerationError):
+    """Application budget, distinct from a provider HTTP 429."""
+
+    def __init__(self, wait):
+        self.seconds = ceil(wait)
+        super().__init__("Demo limit reached.")
+
+
 def reserve_call(*, remaining=1):
     with _lock:
         now = monotonic()
         while _calls and now - _calls[0] >= 86400:
             _calls.popleft()
-        if len(_calls) + remaining > 30 or sum(now - t < 60 for t in _calls) + remaining > 3:
-            raise GenerationError("Demo limit reached.")
+        wait = max((window - (now - _calls[-(limit - remaining + 1)])
+                    for limit, window in ((3, 60), (30, 86400))
+                    if len(_calls) + remaining > limit), default=0)
+        if wait > 0:
+            raise DemoLimit(wait)
         _calls.append(now)
 
 

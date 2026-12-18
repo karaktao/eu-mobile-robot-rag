@@ -138,7 +138,7 @@ if "result" in state:
                         cache.pop(next(iter(cache)))
                     cache[fingerprint] = result
                 if hits:
-                    timing = [f"{label} {elapsed:.1f} s" for label, elapsed in zip(("Draft", "Review"), durations)]
+                    timing = [f"{label} {elapsed:.1f} s" for label, elapsed in zip(("Draft", "Source check"), durations)]
                     st.caption(" · ".join([f"Answer processing {perf_counter() - started:.1f} s", *timing]))
         result = state.interpretation
         points = result.direct + result.interpretation
@@ -186,6 +186,10 @@ if "result" in state:
             with st.expander(f"{ref}   {c.act_id} / {c.clause_id} — {c.title}", expanded=pos == 0):
                 if c.version_date or c.version:
                     st.caption(f"Version · {c.version_date or c.version}")
+                if mode == ANSWER and ref in result.matched:
+                    st.caption("Matched phrases in this provision")
+                    for phrase in dict.fromkeys(result.matched[ref]):
+                        st.text(phrase)
                 if draft:
                     for claim in draft.claims:
                         if ref in claim.evidence_ids:

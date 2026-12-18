@@ -63,9 +63,10 @@ def test_jev_probabilities_and_compound_query(monkeypatch):
 def test_summary_ui(monkeypatch):
     monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
     monkeypatch.setattr(cloud, "_calls", cloud.deque())
-    sentence = "Keep the technical file available for at least 10 years."
+    sentence = "Keep the technical file available for at least 10 years after manufacture, from the last unit for series production."
     replies = iter([{"direct": [{"text": sentence, "sources": ["S1"]}], "interpretation": [], "clarify": []},
-                    {"keep": [0], "complete": True, "safe_together": True, "clarify": []}])
+                    {"keep": [0], "complete": True, "safe_together": True, "clarify": [],
+                     "support":{"0":{"S1":"at least 10 years following"}}}])
 
     def fake(url, payload, headers, **kw):
         assert url.endswith("/chat/completions") and headers["x-opencode-session"]
@@ -76,7 +77,7 @@ def test_summary_ui(monkeypatch):
         app.radio[0].set_value("Answer & interpretation").run()
         app.button(key="Q04").click().run()
         assert not app.exception and api.call_count == 2
-        assert bool(app.session_state.interpretation.direct)
+        assert app.session_state.interpretation.direct and not app.session_state.interpretation.notice
         app.run()
         assert api.call_count == 2
         app.button(key="Q10").click().run()
@@ -117,3 +118,15 @@ def test_public_answers_without_provider(monkeypatch):
                 for ref in point.sources}
         assert set(row["required_clause_keys"]) <= keys
         assert bool(result.clarify) == (row["expected_status"] == "needs_product_info")
+
+
+def test_retry_estimate_respects_minute_and_rolling_day(monkeypatch):
+    monkeypatch.setattr(cloud, "monotonic", lambda: 90000)
+    monkeypatch.setattr(cloud, "_calls", cloud.deque([89970, 89980]))
+    with pytest.raises(cloud.DemoLimit) as error:
+        cloud.reserve_call(remaining=2)
+    assert error.value.seconds == 30 and len(cloud._calls) == 2
+    monkeypatch.setattr(cloud, "_calls", cloud.deque([4000] * 29))
+    with pytest.raises(cloud.DemoLimit) as error:
+        cloud.reserve_call(remaining=2)
+    assert error.value.seconds == 400

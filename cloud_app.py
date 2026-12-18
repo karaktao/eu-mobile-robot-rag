@@ -194,6 +194,3 @@ if "result" in state:
                     st.link_button("Open official source", str(c.source_url))
     elif not draft:
         st.info("No matching provision was found.")
-st.divider()
-st.caption("Research demonstration · Public regulatory texts only. Check the applicable version and product facts.")
-st.link_button("Project and report", "https://github.com/karaktao/eu-mobile-robot-rag")

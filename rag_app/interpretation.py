@@ -10,7 +10,6 @@ from .grounded import numbers, retention_summary
 from .schemas import GenerationError
 from .provision_notes import notes
 from .answer_checks import coverage_gap, normal, references_match, scope_matches
-from .cloud import DemoLimit
 
 
 class Point(BaseModel):
@@ -226,14 +225,13 @@ def interpret(question, draft, hits, chat):
         result.partial = bool(result.clarify or rejected or not review.complete or
                               len(set(review.keep)) < len(candidates) or not result.direct or
                               draft and draft.status != "answered")
-    except DemoLimit as exc:
-        result.notice = (f"Shared demo request limit. Try again in about {exc.seconds} seconds. "
-                         "Sources only remains available.")
-        return fallback(question, draft, sources, result)
     except GenerationError as exc:
         code = re.search(r"HTTP \d{3}", str(exc))
-        reason = code[0] if code else "usage limit" if "limit" in str(exc) else "service unavailable"
-        result.notice = f"Answer unavailable ({reason}). You can still inspect the sources."
+        reason = code[0] if code else "service unavailable"
+        if reason == "HTTP 429":
+            result.notice = "OpenCode Go returned HTTP 429. Try again later or inspect the sources."
+        else:
+            result.notice = f"Answer unavailable ({reason}). You can still inspect the sources."
         return fallback(question, draft, sources, result)
     except ValueError:
         result.notice = f"The model {stage} could not be validated. Review the sources below."

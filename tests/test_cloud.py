@@ -29,7 +29,6 @@ def test_public_questions(monkeypatch):
 
 def test_optional_selection(monkeypatch):
     monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
-    monkeypatch.setattr(cloud, "_calls", cloud.deque())
     with patch.object(cloud, "response_json", return_value={"answers": {"p0": {"value": True}}}):
         assert json.loads(cloud.Selector(True).generate([{"content": "test"}], ["A"])) == {"passage_ids": ["A"]}
     with patch.object(cloud, "response_json", return_value={"answers": {"p0": "wrong"}}):
@@ -39,13 +38,10 @@ def test_optional_selection(monkeypatch):
         q = json.loads((ROOT / "eval/questions.jsonl").read_text(encoding="utf-8-sig").splitlines()[1])["question"]
         draft, hits, mode = cloud.search(q, True)
         assert draft is None and hits and "HTTP 401" in mode
-    with pytest.raises(GenerationError):
-        cloud.reserve_call()
 
 
 def test_jev_probabilities_and_compound_query(monkeypatch):
     monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
-    monkeypatch.setattr(cloud, "_calls", cloud.deque())
 
     def fake(url, payload, headers, **kwargs):
         return {"answers": {key: {"noul": 0.99 if key == "p0" else 0.02}
@@ -62,7 +58,6 @@ def test_jev_probabilities_and_compound_query(monkeypatch):
 
 def test_summary_ui(monkeypatch):
     monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
-    monkeypatch.setattr(cloud, "_calls", cloud.deque())
     sentence = "Keep the technical file available for at least 10 years after manufacture, from the last unit for series production."
     replies = iter([{"direct": [{"text": sentence, "sources": ["S1"]}], "interpretation": [], "clarify": []},
                     {"keep": [0], "complete": True, "safe_together": True, "clarify": [],
@@ -86,7 +81,6 @@ def test_summary_ui(monkeypatch):
 
 def test_local_key_and_result_switch(monkeypatch):
     monkeypatch.setenv("OPENCODE_API_KEY", "configured-test")
-    monkeypatch.setattr(cloud, "_calls", cloud.deque())
     with patch.object(cloud, "response_json", side_effect=GenerationError("HTTP 401")) as api:
         app = AppTest.from_file(str(ROOT / "cloud_app.py"), default_timeout=45).run()
         assert not app.text_input
@@ -120,13 +114,22 @@ def test_public_answers_without_provider(monkeypatch):
         assert bool(result.clarify) == (row["expected_status"] == "needs_product_info")
 
 
-def test_retry_estimate_respects_minute_and_rolling_day(monkeypatch):
-    monkeypatch.setattr(cloud, "monotonic", lambda: 90000)
-    monkeypatch.setattr(cloud, "_calls", cloud.deque([89970, 89980]))
-    with pytest.raises(cloud.DemoLimit) as error:
-        cloud.reserve_call(remaining=2)
-    assert error.value.seconds == 30 and len(cloud._calls) == 2
-    monkeypatch.setattr(cloud, "_calls", cloud.deque([4000] * 29))
-    with pytest.raises(cloud.DemoLimit) as error:
-        cloud.reserve_call(remaining=2)
-    assert error.value.seconds == 400
+def test_consecutive_answers_and_provider_errors(monkeypatch):
+    monkeypatch.setenv("OPENCODE_API_KEY", "test-only")
+    from rag_app.interpretation import Proposal, Review
+    reply = {"choices": [{"message": {"content": "ok"}}]}
+    with patch.object(cloud, "response_json", return_value=reply) as api:
+        for i in range(20):
+            for schema in (Proposal, Review):
+                assert cloud.chat([], schema, session_id=str(i % 2)) == "ok"
+        assert api.call_count == 40
+
+    failures = [GenerationError("HTTP 401"), GenerationError("HTTP 429")]
+    with patch.object(cloud, "response_json", side_effect=failures) as api:
+        app = AppTest.from_file(str(ROOT / "cloud_app.py"), default_timeout=45).run()
+        for code in ("401", "429"):
+            app.button(key="Q01").click().run()
+            assert not app.exception
+            assert code in app.session_state.interpretation.notice
+            assert app.session_state.interpretation.direct
+        assert api.call_count == 2

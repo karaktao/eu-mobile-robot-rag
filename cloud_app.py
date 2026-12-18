@@ -16,6 +16,9 @@ ONLY = "Sources only"
 state = st.session_state
 st.set_page_config(page_title="EU Mobile Robot Regulations", layout="wide")
 st.html("""<style>
+/* Keep hosting controls and repository shortcuts outside the reader interface. */
+[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu,
+a[href*="github.com/" i] {display:none !important;}
 .stApp {background:#f6f8fb;color:#172b41}
 .block-container {max-width:1080px;padding-top:3.5rem}
 .stApp [data-testid="stForm"], .st-key-answer_card {background:white;border:1px solid #d9e2ef;

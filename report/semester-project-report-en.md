@@ -6,8 +6,7 @@
 **17 December 2026**\
 **Student** Yi Huang\
 **Supervisor** Prof. Thibault Estier\
-**Live demo** [https://eu-mobile-robot-rag.streamlit.app/](https://eu-mobile-robot-rag.streamlit.app/)\
-**Source code** [https://github.com/karaktao/eu-mobile-robot-rag](https://github.com/karaktao/eu-mobile-robot-rag)
+**Live demo** [https://eu-mobile-robot-rag.streamlit.app/](https://eu-mobile-robot-rag.streamlit.app/)
 
 ## Abstract
 
@@ -275,7 +274,7 @@ For warehouse automated guided vehicles (AGVs) and autonomous mobile robots (AMR
 
 ## Appendix A. Reproduction
 
-The [online demonstration](https://eu-mobile-robot-rag.streamlit.app/) searches the 75 Extended provisions. Its [hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/40db21e215c5e40577ec84715e9cacf00f073663) supports optional OpenCode Go selection and synthesis. Leave synthesis off to reproduce Chapter 5.
+The [online demonstration](https://eu-mobile-robot-rag.streamlit.app/) searches the 75 Extended provisions. Select Sources only to inspect the text without external inference. Use the local research application with synthesis disabled to reproduce Chapter 5.
 
 Run the following commands at the project root after installing the locked dependencies and downloading Qwen3 4B to Ollama. Use a new output filename for each evaluation run.
 
@@ -357,11 +356,11 @@ The [evidence index](evidence/README.md) records the scope of each file. The Ful
 
 **Scope.** The 17 December extension adds a short answer above the selected text. Figures 4-1 to 4-4 document the earlier workflow. The same index, ranking and passage selection feed both views. The reader can follow the citation from a sentence to the source and compare the wording with the excerpt.
 
-**Generation and review.** Only selected evidence from an answered question enters the generator. A missing product fact or a reference-only source blocks synthesis. The model returns sentences with passage numbers. The application rejects unknown numbers, checks numerical tokens against the cited text and requires coverage of the selected sources. A second call to the same model checks support and completeness. Both passes can make the same mistake. A valid link alone cannot establish that a statement follows from its source.
+**Generation and review.** The local experiment used selected excerpts from answered questions. In the hosted interface, the model can also give a conditional answer when product facts are missing. Each retained point cites one or more provisions. A second pass checks support and completeness. The application checks source identifiers, numerical details and quoted phrases against the cited text. Both passes use the same model and can repeat an error.
 
 **Online demonstration.** With generation enabled, Q04 returned a sentence citing S1. It retained the minimum period of ten years and distinguished manufacture of a single machine from production of the last unit in a series. For Q07 the application withheld the summary and displayed the excerpts. These two observations illustrate the interface behaviour. They do not estimate the accuracy of the hosted model.
 
-**Failure handling.** The hosted application uses Jev for optional passage selection and DeepSeek V4.1 Flash for writing and review. If the service fails, the reader can still inspect the original sources. A rule can restate the technical-file period when the entire selected sentence matches the known wording, including the condition for series production. The interface labels this fallback separately.
+**Failure handling.** The hosted interface uses DeepSeek V4.1 Flash through OpenCode Go for drafting and review. If the service fails or checks reject a draft, readers can inspect the retrieved provisions. For selected questions, the interface displays a labelled rule-based explanation when the archived wording matches.
 
 **Retrieval replay.** A repeat of the 200 English searches on Full reproduced complete top-five coverage for 128 of 130 development cases and 39 of 45 reserved cases with targets. One query (D096) required a repeat after the embedding service fell back to lexical search. Only hybrid results enter these counts. The questions had already been used in Chapter 5. [Replay](evidence/retrieval-replay-20261217.jsonl)
 

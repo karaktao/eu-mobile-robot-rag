@@ -1,6 +1,6 @@
 # Streamlit Community Cloud demo
 
-Select the repository karaktao/eu-mobile-robot-rag, branch codex/streamlit-demo, entry point cloud_app.py and Python 3.13. Dependencies are installed from requirements.txt. Use the main branch for the original local application and report.
+Select the repository and branch containing the deployment files. Use cloud_app.py as the entry point and Python 3.13. Keep requirements.txt and requirements-lock.txt in the project root. Set up the app secrets in the hosting dashboard after deployment.
 
 The public demo uses Extended (75 provisions). It runs source lookup and targeted rules without Ollama or secrets. The results are separate from the paper's local experiments.
 

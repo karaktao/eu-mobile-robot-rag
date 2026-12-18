@@ -4,7 +4,7 @@ Run `python start_opencode.py` or open the [hosted demo](https://eu-mobile-robot
 
 DeepSeek V4.1 Flash drafts an answer and reviews it in a second call. Check the source labels against each original provision. Missing evidence, failed checks or service limits can leave only excerpts or a request for clarification. Selected provisions have labelled rule-based summaries. The reviewer must supply matching phrases for each retained statement and citation. The app checks these phrases against the actual passages and applies additional checks for selected scope limits and exceptions. Matching words alone cannot establish that a claim is correct.
 
-The shared demo allows three model requests per minute and 30 per rolling day per process. A draft and a source check normally use two requests. A second question within a minute can therefore show a retry estimate. Other visitors share this budget. Provider errors and server authentication errors are reported separately.
+The app has no per-minute or daily request cap. Each uncached model answer normally uses two OpenCode Go requests. All visitors share the configured account. Provider quotas, billing and authentication still apply.
 
 The following experiments and Appendix D cover the earlier synthesis workflow. Run `app.py` with Ollama and enable **Generate an evidence-grounded answer** to inspect that version.
 

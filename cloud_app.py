@@ -9,7 +9,6 @@ import streamlit as st
 from rag_app.cloud import chat, search
 from rag_app.config import ROOT
 from rag_app.interpretation import interpret
-from rag_app.schemas import GenerationError
 
 MARKET = "What standards must be met before robots can be put into the European market?"
 ANSWER = "Answer & interpretation"
@@ -62,7 +61,7 @@ with st.expander("More example questions"):
             st.button(q, key=code, on_click=choose, args=(q,), width="stretch")
 
 mode = st.radio("Result view", [ANSWER, ONLY], horizontal=True, key="mode", label_visibility="collapsed")
-st.caption("Answer mode sends the question and public provisions to OpenCode Go. Do not enter confidential "
+st.caption("Answer mode uses OpenCode Go for drafting and source checks. Do not enter confidential "
            "information. Sources only runs without external inference.")
 example = state.pop("run_example", False)
 if submitted or example:
@@ -106,15 +105,9 @@ if "result" in state:
                 durations = []
                 with st.spinner("Writing and checking the answer against the sources…"):
                     def call(messages, schema):
-                        if perf_counter() < state.get("retry_auth_after", 0):
-                            raise GenerationError("HTTP 401")
                         sent = perf_counter()
                         try:
                             return chat(messages, schema, session_id=state.setdefault("session", str(uuid4())))
-                        except GenerationError as error:
-                            if "HTTP 401" in str(error):
-                                state.retry_auth_after = perf_counter() + 60
-                            raise
                         finally:
                             durations.append(perf_counter() - sent)
 

@@ -8,24 +8,21 @@ The shared interface opens in **Answer & interpretation** mode. OpenCode Go rece
 
 ## Semester project
 
-[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/) Â· [View the hosted implementation](https://github.com/karaktao/eu-mobile-robot-rag/tree/codex/streamlit-demo)
+[Open the live search platform](https://eu-mobile-robot-rag.streamlit.app/)
 
 Choose a sample question to inspect the cited source text. The demonstration searches the 75 Extended provisions. The main experiments in Chapter 5 used the local application with synthesis off.
 
-Read the [PDF report](report/semester-project-report.pdf), [editable report](report/semester-project-report.docx) or [English Markdown](report/semester-project-report-en.md). The implementation evaluated on 15 December 2026 is [2976d92](https://github.com/karaktao/rag/tree/2976d924c11c57667c288693b3ec9c7cb1e883a8).
+Read the [PDF report](report/semester-project-report.pdf), [editable report](report/semester-project-report.docx) or [English Markdown](report/semester-project-report-en.md). The implementation evaluated on 15 December 2026 is `2976d92`.
 
 The retrieval modules and public indexes retain the evaluated baseline. Appendix D describes the optional generation step. The historical exploratory dataset here contains its 26 English cases. The public demo runs on 75 provisions in Extended. The [ten-case recheck](report/evidence/core-2976d92.jsonl) includes answers and source links. The [English evaluation CSV](report/evidence/english-evaluation-2976d92.csv) contains 350 measurements of 200 questions on the separate Full index. The revised system retrieved every target in the first five results for 128/130 development and 39/45 held-out questions with targets. These counts measure retrieval coverage. Sections 5.5 and 5.6 discuss answer omissions and off-topic responses.
 
-See [cloud deployment](https://github.com/karaktao/eu-mobile-robot-rag/blob/codex/streamlit-demo/CLOUD.md) for the hosted version.
+See [cloud deployment](CLOUD.md) for the hosted version.
 
 ## Quick start on Windows
 
-Use PowerShell, Git, and Python 3.13. The verified environment uses Python 3.13.14 and the versions in [requirements-lock.txt](requirements-lock.txt).
+Open PowerShell in the project root, where requirements-lock.txt is located. Use Python 3.13. The verified environment uses Python 3.13.14 and the versions in [requirements-lock.txt](requirements-lock.txt).
 
 ```powershell
-git clone --config core.autocrlf=false https://github.com/karaktao/eu-mobile-robot-rag.git
-Set-Location eu-mobile-robot-rag
-
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 
@@ -43,7 +40,7 @@ ollama pull qwen3:4b
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.headless true
 ```
 
-Open [the local app](http://127.0.0.1:8501). The main branch configuration binds Streamlit to the loopback interface. Ollama must be running at `127.0.0.1:11434`. If it is not already running, start `ollama serve` in a separate terminal before pulling the model or launching the app.
+Open [the local app](http://127.0.0.1:8501). Ollama must be running at `127.0.0.1:11434`. If it is not already running, start `ollama serve` in a separate terminal before pulling the model or launching the app.
 
 Run commands from the repository root so the application can load its corpus, configuration, and stylesheet. The clone option preserves the source snapshots byte for byte on Windows so their pinned SHA-256 checks also pass when rebuilding the corpus. If dependencies and the model have already been downloaded, local retrieval, inference, and reading archived text can run offline. Opening the official source links requires a connection. To disable Ollama cloud features, set `OLLAMA_NO_CLOUD=1` in the environment that starts the Ollama service.
 
@@ -80,7 +77,7 @@ ollama pull all-minilm:22m
 .\.venv\Scripts\python.exe -X utf8 -m eval.smoke_library
 ```
 
-Select **Regulations & local standards library** in Streamlit or use `--profile full`. For example, search for `ISO 3691-4:2023 Â§4.8.2.4` to see both checked pages. Use `ISO 3691-4 Table A.1 case 10b` to inspect the rotated source. The [24-question ranking comparison](eval/english_retrieval.txt) evaluates specific clauses or physical pages.
+Select **Regulations & local standards library** in Streamlit or use `--profile full`. For example, search for `ISO 3691-4:2023 §4.8.2.4` to see both checked pages. Use `ISO 3691-4 Table A.1 case 10b` to inspect the rotated source. The [24-question ranking comparison](eval/english_retrieval.txt) evaluates specific clauses or physical pages.
 
 English is the supported query language. Original files remain available in the archive. Chinese documents and French sections of the pinned bilingual editions are excluded from search. The full profile uses exact references first, then BM25 and local MiniLM embeddings with reciprocal rank fusion and heading weights. The vector cache in `corpus/.local/english-v1.npz` contains content hashes and embeddings. Rebuild it after ingestion. Unchanged windows are reused if the local model digest matches. Search falls back to BM25 if local embeddings are unavailable. Keep the index private alongside the source PDFs.
 

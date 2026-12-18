@@ -4,7 +4,7 @@ This archive accompanies Chapters 1–6 of the semester report. It preserves the
 
 ## December 15 evaluation
 
-[Extended recheck](core-2976d92.jsonl) contains the ten answer-service runs for commit 2976d92, prompt 2.4. The archived source links allow passage inspection. [English evaluation](english-evaluation-2976d92.csv) contains 350 rows across two runs of 150 development questions and one run of 50 reserved questions. Match version and ID together. UI fields are empty for 67 untested development cases in the revised version. The Full library and original run logs stay local. The [plot generator](https://github.com/karaktao/rag/blob/436a5dbc82d5977a92c683d9e15a8bd5f2c46920/report/figures/coverage.py) in the development repository reproduces Figure 5-1 from the CSV.
+[Extended recheck](core-2976d92.jsonl) contains the ten answer-service runs for commit 2976d92, prompt 2.4. The archived source links allow passage inspection. [English evaluation](english-evaluation-2976d92.csv) contains 350 rows across two runs of 150 development questions and one run of 50 reserved questions. Match version and ID together. UI fields are empty for 67 untested development cases in the revised version. The Full library and original run logs stay local. The CSV contains the data for [Figure 5-1](../figures/coverage-en.svg).
 
 ## Historical records
 

@@ -6,7 +6,9 @@
 }
 
 [data-testid="stAppViewContainer"] { background: #fff; }
-[data-testid="stHeader"] { background: transparent; }
+/* Keep hosting controls and repository shortcuts outside the reader interface. */
+[data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu,
+a[href*="github.com/" i] {display:none !important;}
 [data-testid="stMainBlockContainer"] { max-width: 1400px; padding: 2.8rem 2rem 3.5rem; }
 .rag-brand, .rag-panel-title, .rag-result-meta, .rag-answer-copy,
 .rag-source-title, .rag-source-text, #rag-source-heading { font-family: Arial, Helvetica, sans-serif; }
